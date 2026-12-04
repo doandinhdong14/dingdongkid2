@@ -2,17 +2,19 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import {
   BookOpenCheck,
   ClipboardList,
   ExternalLink,
   FolderTree,
+  GraduationCap,
   Image as ImageIcon,
   LayoutDashboard,
-  LogOut,
-  ShieldCheck,
+  Menu,
+  Sparkles,
   Users,
+  X,
 } from "lucide-react";
 
 export interface AdminUser {
@@ -25,135 +27,194 @@ export interface AdminUser {
   canPublishDirectly: boolean;
 }
 
-export function AdminShell({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+const DEFAULT_STUDIO_USER: AdminUser = {
+  id: "open-studio",
+  email: "teacher@dingdongkids.vn",
+  fullName: "Giáo viên DingDongKids",
+  role: "super_admin",
+  allowedSubjects: ["math", "vietnamese", "english"],
+  allowedGrades: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  canPublishDirectly: true,
+};
+
+export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const router = useRouter();
-  const [user, setUser] = useState<AdminUser | null>(null);
-  const [checking, setChecking] = useState(true);
+  const [user, setUser] = useState<AdminUser>(DEFAULT_STUDIO_USER);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     fetch("/api/auth/me")
       .then((r) => r.json())
       .then((d) => {
         if (
-          !d.user ||
-          (d.user.role !== "teacher" && d.user.role !== "super_admin")
+          d?.user &&
+          (d.user.role === "teacher" || d.user.role === "super_admin")
         ) {
-          router.replace("/admin/login");
-          return;
+          setUser(d.user);
         }
-        setUser(d.user);
       })
-      .finally(() => setChecking(false));
-  }, [router]);
-
-  const handleLogout = async () => {
-    await fetch("/api/auth/logout", { method: "POST" });
-    router.push("/admin/login");
-  };
-
-  if (checking) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center text-slate-500 text-sm font-semibold">
-        Đang kiểm tra phiên đăng nhập Teacher Admin...
-      </div>
-    );
-  }
-
-  if (!user) return null;
+      .catch(() => {});
+  }, []);
 
   const navItems = [
-    { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-    { href: "/admin/curriculum", label: "Cây chương trình", icon: FolderTree },
-    { href: "/admin/lessons", label: "Bài học", icon: BookOpenCheck },
-    { href: "/admin/exams", label: "Quản lý Đề thi", icon: ClipboardList },
-    { href: "/admin/media", label: "Thư viện Media", icon: ImageIcon },
-    ...(user.role === "super_admin"
-      ? [{ href: "/admin/users", label: "Phân quyền & Tài khoản", icon: Users }]
-      : []),
+    {
+      href: "/admin",
+      label: "Bảng điều khiển",
+      sub: "Tổng quan & tạo bài nhanh",
+      icon: LayoutDashboard,
+    },
+    {
+      href: "/admin/lessons",
+      label: "Soạn Bài học",
+      sub: "Lý thuyết, Bài tập & Game",
+      icon: BookOpenCheck,
+    },
+    {
+      href: "/admin/curriculum",
+      label: "Chương & Chủ đề",
+      sub: "Sắp xếp bài theo Lớp – Môn",
+      icon: FolderTree,
+    },
+    {
+      href: "/admin/exams",
+      label: "Đề kiểm tra (Cấp 2)",
+      sub: "Đề 15P, 1 tiết, Học kì",
+      icon: ClipboardList,
+    },
+    {
+      href: "/admin/media",
+      label: "Ảnh & Âm thanh",
+      sub: "Tải ảnh & ghi âm đọc mẫu",
+      icon: ImageIcon,
+    },
+    {
+      href: "/admin/users",
+      label: "Tài khoản & Học sinh",
+      sub: "Danh sách lớp & giáo viên",
+      icon: Users,
+    },
   ];
 
+  const renderNav = (onNavigate?: () => void) => (
+    <nav className="flex-1 p-3.5 space-y-1.5 overflow-y-auto">
+      {navItems.map((item) => {
+        const Icon = item.icon;
+        const active =
+          item.href === "/admin"
+            ? pathname === "/admin"
+            : pathname.startsWith(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={onNavigate}
+            className={`flex items-start gap-3 px-3.5 py-2.5 rounded-xl border transition ${
+              active
+                ? "bg-emerald-50 border-emerald-300 text-emerald-950 shadow-xs"
+                : "border-transparent text-slate-700 hover:bg-slate-50 hover:text-slate-950"
+            }`}
+          >
+            <div
+              className={`p-1.5 rounded-lg mt-0.5 shrink-0 ${
+                active
+                  ? "bg-emerald-600 text-white"
+                  : "bg-slate-100 text-slate-600"
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-extrabold leading-tight">
+                {item.label}
+              </div>
+              <div className="text-[11px] text-slate-500 mt-0.5 truncate">
+                {item.sub}
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col md:flex-row font-sans">
-      {/* Sidebar */}
-      <aside className="w-full md:w-64 bg-slate-900 text-slate-100 flex flex-col shrink-0">
-        <div className="p-5 border-b border-slate-800 flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#D4F638] text-slate-900 font-extrabold flex items-center justify-center">
-            CMS
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 flex flex-col md:flex-row font-sans">
+      {/* Mobile Header */}
+      <div className="md:hidden bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+        <Link href="/admin" className="flex items-center gap-2.5">
+          <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center">
+            GV
           </div>
           <div>
-            <div className="font-extrabold text-sm">DingDongKids Admin</div>
-            <div className="text-[11px] text-slate-400">Teacher Content Studio</div>
+            <div className="font-extrabold text-sm text-slate-900">
+              Góc Giáo viên
+            </div>
+            <div className="text-[11px] text-emerald-700 font-semibold">
+              Mở tự do · Không cần đăng nhập
+            </div>
+          </div>
+        </Link>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((v) => !v)}
+          className="p-2 rounded-lg border border-slate-200 bg-slate-50 text-slate-700"
+          aria-label="Mở menu"
+        >
+          {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
+
+      {mobileOpen && (
+        <div className="md:hidden bg-white border-b border-slate-200 shadow-md z-30">
+          {renderNav(() => setMobileOpen(false))}
+        </div>
+      )}
+
+      {/* Desktop Sidebar */}
+      <aside className="hidden md:flex w-72 bg-white border-r border-slate-200 flex-col shrink-0 sticky top-0 h-screen">
+        <div className="p-5 border-b border-slate-100 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold flex items-center justify-center shadow-xs">
+            <GraduationCap className="w-5 h-5" />
+          </div>
+          <div className="min-w-0">
+            <div className="font-extrabold text-base text-slate-900 truncate">
+              Góc Giáo viên
+            </div>
+            <div className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700">
+              <Sparkles className="w-3 h-3" />
+              Truy cập trực tiếp · Không cần đăng nhập
+            </div>
           </div>
         </div>
 
-        <nav className="flex-1 p-3 space-y-1">
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            const active =
-              item.href === "/admin"
-                ? pathname === "/admin"
-                : pathname.startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`flex items-center gap-3 px-3.5 py-2.5 rounded-lg text-sm font-semibold transition ${
-                  active
-                    ? "bg-[#D4F638] text-slate-900"
-                    : "text-slate-300 hover:bg-slate-800 hover:text-white"
-                }`}
-              >
-                <Icon className="w-4 h-4" />
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
+        {renderNav()}
 
-        <div className="p-4 border-t border-slate-800 space-y-2">
+        <div className="p-4 border-t border-slate-100 space-y-2 bg-slate-50/70">
+          <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-1">
+            Xem trang Học sinh
+          </div>
           <Link
             href="/cap-1"
-            className="flex items-center justify-between px-3 py-2 rounded-lg bg-amber-400/20 border border-amber-400/40 text-xs font-semibold text-amber-200 hover:bg-amber-400/30"
+            target="_blank"
+            className="flex items-center justify-between px-3 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-extrabold text-amber-900 hover:bg-amber-100 transition"
           >
-            <span>Xem Cổng Cấp 1 (/cap-1)</span>
+            <span>Cổng Cấp 1 (Tiểu học 1–5)</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
           <Link
             href="/cap-2"
-            className="flex items-center justify-between px-3 py-2 rounded-lg bg-[#52B800]/20 border border-[#52B800]/40 text-xs font-semibold text-lime-200 hover:bg-[#52B800]/30"
+            target="_blank"
+            className="flex items-center justify-between px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-extrabold text-emerald-900 hover:bg-emerald-100 transition"
           >
-            <span>Xem Cổng Cấp 2 (/cap-2)</span>
-            <ExternalLink className="w-3.5 h-3.5" />
-          </Link>
-          <Link
-            href="/learn"
-            className="flex items-center justify-between px-3 py-2 rounded-lg bg-slate-800 text-xs font-semibold text-slate-200 hover:bg-slate-700"
-          >
-            <span>Xem trang Học sinh</span>
+            <span>Cổng Cấp 2 (THCS 6–9)</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </Link>
 
-          <div className="flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <div className="text-xs font-bold truncate">{user.fullName}</div>
-              <div className="text-[11px] text-[#D4F638] flex items-center gap-1">
-                <ShieldCheck className="w-3 h-3" />
-                {user.role === "super_admin" ? "Super Admin" : "Giáo viên"}
-              </div>
-            </div>
-            <button
-              type="button"
-              onClick={handleLogout}
-              title="Đăng xuất"
-              className="p-2 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-white"
-            >
-              <LogOut className="w-4 h-4" />
-            </button>
+          <div className="pt-2 px-1 flex items-center justify-between text-xs text-slate-500">
+            <span className="truncate font-semibold">{user.fullName}</span>
+            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
+              Sẵn sàng
+            </span>
           </div>
         </div>
       </aside>

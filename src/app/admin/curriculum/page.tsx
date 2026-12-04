@@ -176,10 +176,10 @@ export default function AdminCurriculumPage() {
       <div className="space-y-6 max-w-6xl">
         <div>
           <h1 className="text-2xl font-extrabold text-slate-900">
-            Quản lý Cây chương trình (Curriculum Manager)
+            Quản lý Chương &amp; Thứ tự Bài học
           </h1>
           <p className="text-sm text-slate-600">
-            Tạo và sắp xếp thứ tự Chương &amp; Bài học theo Lớp – Môn (1 Bộ sách chuẩn Bộ GD&amp;ĐT GDPT 2018).
+            Tạo Chương mới, sắp xếp thứ tự bài học theo Lớp và Môn học (1 Bộ sách chuẩn Bộ GD&amp;ĐT).
           </p>
         </div>
 
@@ -366,10 +366,10 @@ export default function AdminCurriculumPage() {
                       </button>
                       <Link
                         href={`/admin/lessons/${l.id}`}
-                        className="inline-flex items-center gap-1 px-3 py-1 rounded bg-slate-900 text-[#D4F638] text-xs font-bold"
+                        className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
                       >
                         <Edit3 className="w-3.5 h-3.5" />
-                        Mở Lesson Builder
+                        Soạn nội dung
                       </Link>
                     </div>
                   </div>

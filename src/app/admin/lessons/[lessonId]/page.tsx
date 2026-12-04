@@ -199,7 +199,7 @@ export default function GuidedLessonBuilderPage({
             </Link>
             <div>
               <div className="text-xs font-bold text-slate-500">
-                Guided Lesson Builder · {lesson?.subjectName} Lớp {lesson?.grade}
+                Trình soạn bài học · {lesson?.subjectName} Lớp {lesson?.grade}
               </div>
               <h1 className="text-xl font-extrabold text-slate-900">
                 {lesson?.title || "Đang tải..."}
@@ -239,7 +239,7 @@ export default function GuidedLessonBuilderPage({
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-extrabold shadow-xs"
               >
                 <Eye className="w-4 h-4" />
-                Xem trước 2 giao diện (Dual-Vibe)
+                Xem thử như Học sinh
               </button>
             </div>
           )}

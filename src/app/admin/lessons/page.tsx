@@ -115,8 +115,12 @@ function AdminLessonsContent() {
   }, []);
 
   useEffect(() => {
+    const paramLvl = searchParams.get("level");
+    if (paramLvl === "primary" || paramLvl === "secondary") {
+      setLevelFilter(paramLvl);
+    }
     if (searchParams.get("new") === "1") {
-      const lvl = searchParams.get("level") === "secondary" ? "secondary" : "primary";
+      const lvl = paramLvl === "secondary" ? "secondary" : "primary";
       setModalLevel(lvl);
       setModalGrade(lvl === "primary" ? 3 : 7);
       setModalOpen(true);
