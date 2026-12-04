@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none">
+  <rect width="420" height="220" rx="20" fill="#EFF6FF"/>
+  <rect x="20" y="20" width="380" height="180" rx="16" fill="#FFFFFF" stroke="#93C5FD" stroke-width="3"/>
+  <text x="210" y="52" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="bold" fill="#1D4ED8">My Family — Gia đình của em</text>
+  <g transform="translate(45, 75)">
+    <rect width="74" height="92" rx="12" fill="#FEF3C7"/>
+    <circle cx="37" cy="34" r="16" fill="#F59E0B"/>
+    <text x="37" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#92400E">Father</text>
+    <text x="37" y="86" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#B45309">Bố</text>
+  </g>
+  <g transform="translate(130, 75)">
+    <rect width="74" height="92" rx="12" fill="#FCE7F3"/>
+    <circle cx="37" cy="34" r="16" fill="#EC4899"/>
+    <text x="37" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#9D174D">Mother</text>
+    <text x="37" y="86" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#BE185D">Mẹ</text>
+  </g>
+  <g transform="translate(215, 75)">
+    <rect width="74" height="92" rx="12" fill="#DCFCE7"/>
+    <circle cx="37" cy="34" r="14" fill="#22C55E"/>
+    <text x="37" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#166534">Brother</text>
+    <text x="37" y="86" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#15803D">Anh/Em trai</text>
+  </g>
+  <g transform="translate(300, 75)">
+    <rect width="74" height="92" rx="12" fill="#E0E7FF"/>
+    <circle cx="37" cy="34" r="14" fill="#6366F1"/>
+    <text x="37" y="72" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#3730A3">Sister</text>
+    <text x="37" y="86" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4338CA">Chị/Em gái</text>
+  </g>
+</svg>

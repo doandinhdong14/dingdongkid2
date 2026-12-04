@@ -1,0 +1,179 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+:root {
+  --ddk-bg: #fffdf5;
+  --ddk-surface: #ffffff;
+  --ddk-surface-alt: #fef9e7;
+  --ddk-text: #1e293b;
+  --ddk-text-muted: #64748b;
+  --ddk-border: #fde68a;
+  --ddk-accent: #f59e0b;
+  --ddk-accent-fg: #ffffff;
+  --ddk-secondary: #0ea5e9;
+  --ddk-success: #22c55e;
+  --ddk-danger: #ef4444;
+  --ddk-radius: 20px;
+  --ddk-btn-radius: 9999px;
+  --ddk-font-body: var(--font-nunito), system-ui, sans-serif;
+  --ddk-font-display: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  --ddk-base-size: 18px;
+  --ddk-line-height: 1.65;
+  --ddk-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.16);
+}
+
+[data-theme="primary"] {
+  --ddk-bg: #fffdf5;
+  --ddk-surface: #ffffff;
+  --ddk-surface-alt: #fef3c7;
+  --ddk-text: #1f2937;
+  --ddk-text-muted: #6b7280;
+  --ddk-border: #fcd34d;
+  --ddk-accent: #f59e0b;
+  --ddk-accent-hover: #d97706;
+  --ddk-accent-fg: #ffffff;
+  --ddk-secondary: #38bdf8;
+  --ddk-success: #22c55e;
+  --ddk-danger: #ef4444;
+  --ddk-radius: 20px;
+  --ddk-btn-radius: 9999px;
+  --ddk-font-body: var(--font-nunito), system-ui, sans-serif;
+  --ddk-font-display: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  --ddk-base-size: 18px;
+  --ddk-line-height: 1.65;
+  --ddk-shadow: 0 10px 25px -8px rgba(245, 158, 11, 0.2);
+}
+
+[data-theme="secondary"] {
+  --ddk-bg: #f8fafc;
+  --ddk-surface: #ffffff;
+  --ddk-surface-alt: #f1f5f9;
+  --ddk-text: #0f172a;
+  --ddk-text-muted: #475569;
+  --ddk-border: #cbd5e1;
+  --ddk-accent: #0f172a;
+  --ddk-accent-hover: #1e293b;
+  --ddk-accent-fg: #d4f638;
+  --ddk-lime: #d4f638;
+  --ddk-secondary: #0284c7;
+  --ddk-success: #16a34a;
+  --ddk-danger: #dc2626;
+  --ddk-radius: 10px;
+  --ddk-btn-radius: 8px;
+  --ddk-font-body: var(--font-inter), system-ui, sans-serif;
+  --ddk-font-display: var(--font-jakarta), var(--font-inter), system-ui, sans-serif;
+  --ddk-base-size: 16px;
+  --ddk-line-height: 1.55;
+  --ddk-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.08);
+}
+
+.ddk-theme-root {
+  background-color: var(--ddk-bg);
+  color: var(--ddk-text);
+  font-family: var(--ddk-font-body);
+  font-size: var(--ddk-base-size);
+  line-height: var(--ddk-line-height);
+  transition: background-color 0.25s ease, color 0.2s ease;
+}
+
+.ddk-heading {
+  font-family: var(--ddk-font-display);
+}
+
+.ddk-card {
+  background-color: var(--ddk-surface);
+  border: 1px solid var(--ddk-border);
+  border-radius: var(--ddk-radius);
+  box-shadow: var(--ddk-shadow);
+}
+
+[data-theme="primary"] .ddk-card {
+  border-width: 2px;
+}
+
+.ddk-btn-primary {
+  background-color: var(--ddk-accent);
+  color: var(--ddk-accent-fg);
+  border-radius: var(--ddk-btn-radius);
+  font-weight: 700;
+  transition: transform 0.12s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+[data-theme="primary"] .ddk-btn-primary {
+  box-shadow: 0 4px 0 #b45309;
+}
+
+[data-theme="primary"] .ddk-btn-primary:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #b45309;
+}
+
+[data-theme="secondary"] .ddk-btn-primary:hover:not(:disabled) {
+  background-color: #1e293b;
+}
+
+.ddk-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.ddk-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0;
+}
+
+.ddk-prose p {
+  margin-bottom: 0.6rem;
+}
+
+.ddk-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+}
+
+.ddk-prose th,
+.ddk-prose td {
+  border: 1px solid #cbd5e1;
+  padding: 0.45rem 0.75rem;
+  text-align: left;
+}
+
+.ddk-prose th {
+  background-color: #f1f5f9;
+  font-weight: 600;
+}
+
+/* Tiptap editor styling */
+.ProseMirror {
+  outline: none;
+  min-height: 120px;
+}
+.ProseMirror p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+/* Cấp 2 (/cap-2) Portal Styling */
+.cap2-trapezoid {
+  clip-path: polygon(10px 0%, calc(100% - 10px) 0%, 100% 100%, 0% 100%);
+}
+
+.cap2-hero-grid {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(to right, rgba(203, 213, 225, 0.28) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(203, 213, 225, 0.28) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.cap2-card {
+  background-color: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 5px;
+}

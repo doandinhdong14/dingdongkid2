@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 160" fill="none">
+  <rect width="380" height="160" rx="16" fill="#F8FAFC"/>
+  <circle cx="65" cy="70" r="32" fill="#EF4444"/>
+  <text x="65" y="126" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Red</text>
+
+  <circle cx="148" cy="70" r="32" fill="#3B82F6"/>
+  <text x="148" y="126" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Blue</text>
+
+  <circle cx="231" cy="70" r="32" fill="#FACC15" stroke="#EAB308" stroke-width="2"/>
+  <text x="231" y="126" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Yellow</text>
+
+  <circle cx="314" cy="70" r="32" fill="#22C55E"/>
+  <text x="314" y="126" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1E293B">Green</text>
+</svg>

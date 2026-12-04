@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 220" fill="none">
+  <rect width="420" height="220" rx="14" fill="#F8FAFC"/>
+  <rect x="16" y="16" width="388" height="188" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="210" y="45" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#0F172A">Góc đối đỉnh — Hai đường thẳng cắt nhau</text>
+  <line x1="80" y1="165" x2="340" y2="75" stroke="#0F172A" stroke-width="3" stroke-linecap="round"/>
+  <line x1="100" y1="65" x2="320" y2="175" stroke="#0EA5E9" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="210" cy="120" r="5" fill="#0F172A"/>
+  <path d="M 185 110 A 26 26 0 0 1 235 110" stroke="#84CC16" stroke-width="3" fill="none"/>
+  <path d="M 185 130 A 26 26 0 0 0 235 130" stroke="#84CC16" stroke-width="3" fill="none"/>
+  <text x="210" y="92" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4D7C0F">Ô₁</text>
+  <text x="210" y="158" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#4D7C0F">Ô₃</text>
+  <text x="155" y="125" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0284C7">Ô₂</text>
+  <text x="265" y="125" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#0284C7">Ô₄</text>
+  <text x="210" y="192" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#475569">Ô₁ = Ô₃ và Ô₂ = Ô₄ (Hai góc đối đỉnh thì bằng nhau)</text>
+</svg>

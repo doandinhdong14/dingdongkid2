@@ -1,0 +1,257 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                 String            @id @default(cuid())
+  email              String            @unique
+  passwordHash       String            @map("password_hash")
+  fullName           String            @map("full_name")
+  role               String            @default("student") // student | teacher | super_admin
+  gradeId            Int?              @map("grade_id")
+  avatarUrl          String?           @map("avatar_url")
+  allowedSubjects    String            @default("[]") @map("allowed_subjects") // JSON array of subject codes
+  allowedGrades      String            @default("[]") @map("allowed_grades")   // JSON array of grades
+  canPublishDirectly Boolean           @default(false) @map("can_publish_directly")
+  stars              Int               @default(0)
+  streakDays         Int               @default(1) @map("streak_days")
+  createdAt          DateTime          @default(now()) @map("created_at")
+  updatedAt          DateTime          @updatedAt @map("updated_at")
+
+  createdLessons     Lesson[]          @relation("LessonCreatedBy")
+  updatedLessons     Lesson[]          @relation("LessonUpdatedBy")
+  createdExams       Exam[]            @relation("ExamCreatedBy")
+  mediaAssets        MediaAsset[]
+  progress           StudentProgress[]
+  attempts           ExerciseAttempt[]
+  examAttempts       ExamAttempt[]
+  revisions          LessonRevision[]
+
+  @@map("users")
+}
+
+model Subject {
+  id             String    @id @default(cuid())
+  code           String    // math | vietnamese | english
+  name           String
+  educationLevel String    @map("education_level") // primary | secondary
+  icon           String    @default("BookOpen")
+  description    String    @default("")
+  orderIndex     Int       @default(0) @map("order_index")
+
+  chapters       Chapter[]
+  exams          Exam[]
+
+  @@unique([code, educationLevel])
+  @@map("subjects")
+}
+
+model TextbookSeries {
+  id         String    @id @default(cuid())
+  code       String    @unique // kntt | ctst | cd | common
+  name       String
+  shortName  String    @map("short_name")
+  orderIndex Int       @default(0) @map("order_index")
+
+  chapters   Chapter[]
+
+  @@map("textbook_series")
+}
+
+model Chapter {
+  id               String         @id @default(cuid())
+  subjectId        String         @map("subject_id")
+  grade            Int
+  textbookSeriesId String         @map("textbook_series_id")
+  title            String
+  description      String         @default("")
+  orderIndex       Int            @default(0) @map("order_index")
+  createdAt        DateTime       @default(now()) @map("created_at")
+  updatedAt        DateTime       @updatedAt @map("updated_at")
+
+  subject          Subject        @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  textbookSeries   TextbookSeries @relation(fields: [textbookSeriesId], references: [id], onDelete: Cascade)
+  lessons          Lesson[]
+
+  @@index([subjectId, grade, textbookSeriesId])
+  @@map("chapters")
+}
+
+model Lesson {
+  id           String            @id @default(cuid())
+  chapterId    String            @map("chapter_id")
+  title        String
+  slug         String            @unique
+  summary      String            @default("")
+  orderIndex   Int               @default(0) @map("order_index")
+  status       String            @default("draft") // draft | in_review | published | archived
+  gameConfig   String            @default("{\"enabled\":true,\"template\":\"obstacle_run\",\"title\":\"Thử thách về đích\"}") @map("game_config")
+  createdById  String?           @map("created_by")
+  updatedById  String?           @map("updated_by")
+  publishedAt  DateTime?         @map("published_at")
+  createdAt    DateTime          @default(now()) @map("created_at")
+  updatedAt    DateTime          @updatedAt @map("updated_at")
+
+  chapter      Chapter           @relation(fields: [chapterId], references: [id], onDelete: Cascade)
+  createdBy    User?             @relation("LessonCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  updatedBy    User?             @relation("LessonUpdatedBy", fields: [updatedById], references: [id], onDelete: SetNull)
+  theoryBlocks TheoryBlock[]
+  exercises    Exercise[]
+  progress     StudentProgress[]
+  attempts     ExerciseAttempt[]
+  revisions    LessonRevision[]
+
+  @@index([chapterId, status])
+  @@map("lessons")
+}
+
+model TheoryBlock {
+  id         String   @id @default(cuid())
+  lessonId   String   @map("lesson_id")
+  blockType  String   @map("block_type") // objective | concept | rule_callout | worked_example | summary
+  title      String
+  content    String   @default("{}") // JSON payload specific to blockType
+  orderIndex Int      @default(0) @map("order_index")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  lesson     Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, orderIndex])
+  @@map("theory_blocks")
+}
+
+model Exercise {
+  id             String   @id @default(cuid())
+  lessonId       String   @map("lesson_id")
+  questionType   String   @map("question_type") // single_choice | multiple_choice | fill_in_blank | matching | ordering
+  difficulty     String   @default("easy") // easy | medium | hard
+  prompt         String   @default("{}") // JSON: { text, html?, passage? }
+  payload        String   @default("{}") // JSON payload specific to questionType
+  hint           String   @default("")
+  explanation    String   @default("")
+  audioUrl       String?  @map("audio_url")
+  imageUrl       String?  @map("image_url")
+  gameCompatible Boolean  @default(true) @map("game_compatible")
+  orderIndex     Int      @default(0) @map("order_index")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  lesson         Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([lessonId, orderIndex])
+  @@map("exercises")
+}
+
+model MediaAsset {
+  id           String   @id @default(cuid())
+  fileUrl      String   @map("file_url")
+  fileType     String   @map("file_type") // image | audio
+  fileName     String   @map("file_name")
+  mimeType     String   @default("application/octet-stream") @map("mime_type")
+  fileSize     Int      @default(0) @map("file_size")
+  uploadedById String?  @map("uploaded_by")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  uploadedBy   User?    @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+
+  @@map("media_assets")
+}
+
+model StudentProgress {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  lessonId        String   @map("lesson_id")
+  theoryCompleted Boolean  @default(false) @map("theory_completed")
+  theoryLastBlock Int      @default(0) @map("theory_last_block")
+  bestScore       Int      @default(0) @map("best_score")
+  status          String   @default("not_started") // not_started | learning_theory | practicing | completed
+  lastAccessedAt  DateTime @default(now()) @map("last_accessed_at")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson          Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@map("student_progress")
+}
+
+model ExerciseAttempt {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  lessonId        String   @map("lesson_id")
+  score           Int      // 0-100
+  correctCount    Int      @map("correct_count")
+  totalQuestions  Int      @map("total_questions")
+  durationSeconds Int      @default(0) @map("duration_seconds")
+  answersDetail   String   @default("[]") @map("answers_detail") // JSON array
+  completedAt     DateTime @default(now()) @map("completed_at")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson          Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId])
+  @@map("exercise_attempts")
+}
+
+model LessonRevision {
+  id        String   @id @default(cuid())
+  lessonId  String   @map("lesson_id")
+  editorId  String?  @map("editor_id")
+  action    String   // created | updated_meta | updated_theory | updated_exercises | status_change
+  note      String   @default("")
+  snapshot  String   @default("{}")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  editor    User?    @relation(fields: [editorId], references: [id], onDelete: SetNull)
+
+  @@index([lessonId, createdAt])
+  @@map("lesson_revisions")
+}
+
+model Exam {
+  id              String        @id @default(cuid())
+  subjectId       String        @map("subject_id")
+  grade           Int
+  examType        String        @map("exam_type") // 15p | 45p | semester
+  title           String
+  chapterScope    String        @default("") @map("chapter_scope")
+  durationMinutes Int           @default(45) @map("duration_minutes")
+  questionIds     String        @default("[]") @map("question_ids") // JSON array of Exercise IDs
+  exercises       String        @default("[]") // JSON array of inline Exercise objects
+  status          String        @default("draft") // draft | published | archived
+  createdById     String?       @map("created_by")
+  publishedAt     DateTime?     @map("published_at")
+  createdAt       DateTime      @default(now()) @map("created_at")
+  updatedAt       DateTime      @updatedAt @map("updated_at")
+
+  subject         Subject       @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdBy       User?         @relation("ExamCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  attempts        ExamAttempt[]
+
+  @@index([subjectId, grade, examType, status])
+  @@map("exams")
+}
+
+model ExamAttempt {
+  id              String   @id @default(cuid())
+  userId          String   @map("user_id")
+  examId          String   @map("exam_id")
+  score           Int      // 0-100
+  correctCount    Int      @map("correct_count")
+  totalQuestions  Int      @map("total_questions")
+  durationSeconds Int      @default(0) @map("duration_seconds")
+  answersDetail   String   @default("[]") @map("answers_detail")
+  completedAt     DateTime @default(now()) @map("completed_at")
+
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exam            Exam     @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  @@index([userId, examId])
+  @@map("exam_attempts")
+}
