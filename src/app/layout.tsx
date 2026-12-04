@@ -1,31 +1,6 @@
 import type { Metadata } from "next";
-import { Baloo_2, Inter, Nunito, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
-
-const nunito = Nunito({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-nunito",
-  weight: ["400", "600", "700", "800"],
-});
-
-const baloo = Baloo_2({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-baloo",
-  weight: ["600", "700", "800"],
-});
-
-const inter = Inter({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin", "vietnamese"],
-  variable: "--font-jakarta",
-  weight: ["600", "700", "800"],
-});
 
 export const metadata: Metadata = {
   title: "DingDongKids — Nền tảng học tập GDPT 2018 (Lớp 1–9)",
@@ -39,10 +14,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="vi"
-      className={`${nunito.variable} ${baloo.variable} ${inter.variable} ${jakarta.variable}`}
-    >
+    <html lang="vi">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="antialiased min-h-screen">
         <ThemeProvider>{children}</ThemeProvider>
       </body>

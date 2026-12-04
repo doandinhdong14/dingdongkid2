@@ -2,6 +2,10 @@
 @import "katex/dist/katex.min.css";
 
 :root {
+  --font-nunito: "Nunito", system-ui, sans-serif;
+  --font-baloo: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-jakarta: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --ddk-bg: #fffdf5;
   --ddk-surface: #ffffff;
   --ddk-surface-alt: #fef9e7;
