@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 200">
+  <rect width="520" height="200" rx="24" fill="#F0F9FF"/>
+  <!-- 4 Orange Stars -->
+  <rect x="20" y="24" width="175" height="115" rx="18" fill="#FFFFFF" stroke="#FDBA74" stroke-width="3"/>
+  <g fill="#F97316">
+    <polygon points="62,42 68,54 81,56 71,65 74,78 62,72 50,78 53,65 43,56 56,54"/>
+    <polygon points="108,42 114,54 127,56 117,65 120,78 108,72 96,78 99,65 89,56 102,54"/>
+    <polygon points="154,42 160,54 173,56 163,65 166,78 154,72 142,78 145,65 135,56 148,54"/>
+    <polygon points="108,88 114,100 127,102 117,111 120,124 108,118 96,124 99,111 89,102 102,100"/>
+  </g>
+  <text x="108" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="900" fill="#EA580C">4</text>
+
+  <text x="220" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="#0284C7">+</text>
+
+  <!-- 3 Blue Stars -->
+  <rect x="245" y="24" width="145" height="115" rx="18" fill="#FFFFFF" stroke="#7DD3FC" stroke-width="3"/>
+  <g fill="#0EA5E9">
+    <polygon points="282,58 288,70 301,72 291,81 294,94 282,88 270,94 273,81 263,72 276,70"/>
+    <polygon points="318,58 324,70 337,72 327,81 330,94 318,88 306,94 309,81 299,72 312,70"/>
+    <polygon points="354,58 360,70 373,72 363,81 366,94 354,88 342,94 345,81 335,72 348,70"/>
+  </g>
+  <text x="318" y="176" text-anchor="middle" font-family="system-ui, sans-serif" font-size="32" font-weight="900" fill="#0284C7">3</text>
+
+  <text x="412" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="900" fill="#0284C7">=</text>
+  <rect x="434" y="42" width="66" height="80" rx="18" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3.5"/>
+  <text x="467" y="98" text-anchor="middle" font-family="system-ui, sans-serif" font-size="48" font-weight="900" fill="#D97706">?</text>
+</svg>

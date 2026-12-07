@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 200" fill="none">
+  <rect width="420" height="200" rx="18" fill="#FFFBEB"/>
+  <rect x="14" y="14" width="392" height="172" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <text x="210" y="42" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#92400E">Quan sát các thẻ trăm, chục, đơn vị:</text>
+  <!-- 3 hundreds -->
+  <g transform="translate(32, 62)">
+    <rect width="110" height="102" rx="12" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2"/>
+    <rect x="16" y="16" width="38" height="30" rx="5" fill="#0284C7" stroke="#FFF" stroke-width="1.5"/>
+    <rect x="30" y="24" width="38" height="30" rx="5" fill="#0EA5E9" stroke="#FFF" stroke-width="1.5"/>
+    <rect x="44" y="32" width="38" height="30" rx="5" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
+    <text x="63" y="52" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="900" fill="#0C4A6E">100</text>
+    <text x="55" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#0369A1">3 trăm</text>
+  </g>
+  <!-- 4 tens -->
+  <g transform="translate(155, 62)">
+    <rect width="110" height="102" rx="12" fill="#DCFCE7" stroke="#4ADE80" stroke-width="2"/>
+    <rect x="15" y="18" width="14" height="50" rx="4" fill="#16A34A"/>
+    <rect x="36" y="18" width="14" height="50" rx="4" fill="#22C55E"/>
+    <rect x="57" y="18" width="14" height="50" rx="4" fill="#16A34A"/>
+    <rect x="78" y="18" width="14" height="50" rx="4" fill="#22C55E"/>
+    <text x="55" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#15803D">4 chục</text>
+  </g>
+  <!-- 2 ones -->
+  <g transform="translate(278, 62)">
+    <rect width="110" height="102" rx="12" fill="#FEF3C7" stroke="#FBBF24" stroke-width="2"/>
+    <rect x="30" y="30" width="20" height="20" rx="4" fill="#F59E0B"/>
+    <rect x="60" y="30" width="20" height="20" rx="4" fill="#F97316"/>
+    <text x="55" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="800" fill="#B45309">2 đơn vị</text>
+  </g>
+</svg>

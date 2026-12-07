@@ -76,26 +76,37 @@ export function TheoryBlockView({
           : ""
       }`}
     >
-      <div className="flex flex-wrap items-center gap-3 mb-4">
-        <span
-          className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold border ${
-            isPrimary ? "rounded-full" : "rounded-md"
-          } ${badgeStyles[block.blockType] || badgeStyles.concept}`}
-        >
-          {renderIcon()}
-          {BLOCK_TYPE_LABELS[block.blockType]}
-        </span>
-        <span className="text-xs font-semibold text-slate-400">
-          Phần {index + 1}
-        </span>
-      </div>
+      {!isPrimary && (
+        <div className="flex flex-wrap items-center gap-3 mb-4">
+          <span
+            className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold border rounded-md ${
+              badgeStyles[block.blockType] || badgeStyles.concept
+            }`}
+          >
+            {renderIcon()}
+            {BLOCK_TYPE_LABELS[block.blockType]}
+          </span>
+          <span className="text-xs font-semibold text-slate-400">
+            Phần {index + 1}
+          </span>
+        </div>
+      )}
 
       <h3
-        className={`ddk-heading font-bold mb-4 ${
-          isPrimary ? "text-2xl text-slate-800" : "text-xl text-slate-900"
+        className={`ddk-heading font-extrabold mb-4 ${
+          isPrimary ? "text-2xl sm:text-3xl text-slate-900 flex items-center gap-2.5" : "text-xl text-slate-900"
         }`}
       >
-        {block.title}
+        {isPrimary && (
+          <span
+            className={`w-10 h-10 rounded-2xl inline-flex items-center justify-center shrink-0 border ${
+              badgeStyles[block.blockType] || badgeStyles.concept
+            }`}
+          >
+            {renderIcon()}
+          </span>
+        )}
+        <span>{block.title}</span>
       </h3>
 
       {block.blockType === "objective" && (
@@ -124,6 +135,24 @@ export function TheoryBlockView({
         const c = block.content as ConceptContent;
         return (
           <div className="space-y-4">
+            {c.image_url && (
+              <figure
+                className={`overflow-hidden border bg-white p-3 ${
+                  isPrimary ? "rounded-3xl border-2 border-amber-200" : "mt-4 rounded-lg border-slate-200"
+                }`}
+              >
+                <img
+                  src={c.image_url}
+                  alt={c.caption || block.title}
+                  className={`mx-auto object-contain ${isPrimary ? "max-h-80 w-full" : "max-h-72"}`}
+                />
+                {c.caption && !isPrimary && (
+                  <figcaption className="mt-2 text-center text-sm text-slate-500">
+                    {c.caption}
+                  </figcaption>
+                )}
+              </figure>
+            )}
             {c.audio_url && (
               <div
                 className={`flex flex-wrap items-center gap-3 p-3 border ${
@@ -133,31 +162,13 @@ export function TheoryBlockView({
                 }`}
               >
                 <span className="inline-flex items-center gap-2 text-sm font-bold text-amber-800">
-                  <Volume2 className="w-4 h-4" />
-                  Nghe đọc mẫu:
+                  <Volume2 className="w-5 h-5" />
+                  {!isPrimary && "Nghe đọc mẫu:"}
                 </span>
                 <audio controls src={c.audio_url} className="h-9 max-w-full" />
               </div>
             )}
-            <MathRichText content={c.html || ""} isHtml />
-            {c.image_url && (
-              <figure
-                className={`mt-4 overflow-hidden border bg-white p-3 ${
-                  isPrimary ? "rounded-2xl border-amber-200" : "rounded-lg border-slate-200"
-                }`}
-              >
-                <img
-                  src={c.image_url}
-                  alt={c.caption || block.title}
-                  className="mx-auto max-h-72 object-contain"
-                />
-                {c.caption && (
-                  <figcaption className="mt-2 text-center text-sm text-slate-500">
-                    {c.caption}
-                  </figcaption>
-                )}
-              </figure>
-            )}
+            {c.html && <MathRichText content={c.html} isHtml className={isPrimary ? "text-xl font-bold text-slate-800" : ""} />}
           </div>
         );
       })()}
@@ -191,44 +202,56 @@ export function TheoryBlockView({
         const c = block.content as WorkedExampleContent;
         return (
           <div className="space-y-4">
-            <div
-              className={`p-4 border ${
-                isPrimary
-                  ? "bg-violet-50/70 border-violet-200 rounded-2xl"
-                  : "bg-slate-50 border-slate-200 rounded-lg"
-              }`}
-            >
-              <div className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-1">
-                Đề bài ví dụ
+            {c.problem && (
+              <div
+                className={`p-4 border ${
+                  isPrimary
+                    ? "bg-violet-50/70 border-violet-200 rounded-2xl text-xl"
+                    : "bg-slate-50 border-slate-200 rounded-lg"
+                }`}
+              >
+                {!isPrimary && (
+                  <div className="text-xs font-bold uppercase tracking-wider text-violet-700 mb-1">
+                    Đề bài ví dụ
+                  </div>
+                )}
+                <MathRichText content={c.problem} className="font-bold" />
               </div>
-              <MathRichText content={c.problem || ""} className="font-semibold" />
-            </div>
+            )}
 
-            <div
-              className={`p-4 border ${
-                isPrimary
-                  ? "bg-white border-amber-200 rounded-2xl"
-                  : "bg-white border-slate-200 rounded-lg"
-              }`}
-            >
-              <div className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">
-                Các bước giải / Phân tích
+            {c.steps && (
+              <div
+                className={`p-4 border ${
+                  isPrimary
+                    ? "bg-white border-amber-200 rounded-2xl text-xl"
+                    : "bg-white border-slate-200 rounded-lg"
+                }`}
+              >
+                {!isPrimary && (
+                  <div className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-1">
+                    Các bước giải / Phân tích
+                  </div>
+                )}
+                <MathRichText content={c.steps} />
               </div>
-              <MathRichText content={c.steps || ""} />
-            </div>
+            )}
 
-            <div
-              className={`p-4 border ${
-                isPrimary
-                  ? "bg-emerald-50 border-emerald-300 rounded-2xl"
-                  : "bg-lime-50 border-lime-400 rounded-lg"
-              }`}
-            >
-              <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
-                Kết quả
+            {c.result && (
+              <div
+                className={`p-4 border ${
+                  isPrimary
+                    ? "bg-emerald-50 border-emerald-300 rounded-2xl text-xl"
+                    : "bg-lime-50 border-lime-400 rounded-lg"
+                }`}
+              >
+                {!isPrimary && (
+                  <div className="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                    Kết quả
+                  </div>
+                )}
+                <MathRichText content={c.result} className="font-extrabold text-emerald-900" />
               </div>
-              <MathRichText content={c.result || ""} className="font-bold text-emerald-900" />
-            </div>
+            )}
           </div>
         );
       })()}

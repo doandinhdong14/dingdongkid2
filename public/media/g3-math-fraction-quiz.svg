@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" fill="none">
+  <rect width="360" height="180" rx="18" fill="#FFFBEB"/>
+  <rect x="14" y="14" width="332" height="152" rx="14" fill="#FFFFFF" stroke="#FCD34D" stroke-width="2"/>
+  <text x="180" y="42" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" fill="#92400E">Phần đã tô màu biểu diễn phân số nào?</text>
+  <!-- Circle divided into 5 equal slices, 1 colored -->
+  <g transform="translate(180, 108)">
+    <!-- Background circle -->
+    <circle cx="0" cy="0" r="46" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+    <!-- 1/5 sector from -90 deg to -18 deg: r=46 -> x1=0, y1=-46; x2=46*cos(-18deg)=43.75, y2=46*sin(-18deg)=-14.21 -->
+    <path d="M0 0 L0 -46 A46 46 0 0 1 43.75 -14.21 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2"/>
+    <!-- 5 radial lines: -90, -18, 54, 126, 198 deg -->
+    <line x1="0" y1="0" x2="0" y2="-46" stroke="#0369A1" stroke-width="2.5"/>
+    <line x1="0" y1="0" x2="43.75" y2="-14.21" stroke="#0369A1" stroke-width="2.5"/>
+    <line x1="0" y1="0" x2="27.04" y2="37.21" stroke="#0369A1" stroke-width="2.5"/>
+    <line x1="0" y1="0" x2="-27.04" y2="37.21" stroke="#0369A1" stroke-width="2.5"/>
+    <line x1="0" y1="0" x2="-43.75" y2="-14.21" stroke="#0369A1" stroke-width="2.5"/>
+  </g>
+</svg>

@@ -1,0 +1,735 @@
+.root {
+  --ink: #25324d;
+  --blue: #2355bd;
+  --orange: #ffb64d;
+  --paper: #fff8e9;
+  background: radial-gradient(ellipse at top, #fffdf4, var(--paper));
+  color: var(--ink);
+  font: 600 16px/1.45 system-ui, sans-serif;
+  border-radius: 26px;
+  border: 2px solid #e9ddc8;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(37, 50, 77, 0.08);
+}
+
+.root * {
+  box-sizing: border-box;
+}
+
+.header,
+.main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 16px 24px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 900;
+  color: var(--ink);
+  border-bottom: 1px solid #e9ddc8;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brand i {
+  font-style: normal;
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  background: #ffc453;
+  border-radius: 11px;
+  color: #583d1d;
+}
+
+.progress {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.dot {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 33px;
+  height: 33px;
+  background: #ebdfcd;
+  font-weight: 900;
+}
+
+.dotCurrent {
+  background: var(--blue);
+  color: white;
+}
+
+.dotDone {
+  background: #cbf4df;
+  color: #155744;
+}
+
+.title {
+  font-size: clamp(26px, 4.5vw, 48px);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 8px 0 15px;
+  font-weight: 900;
+}
+
+.robotCard {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e7d8bf;
+  box-shadow: 0 4px #efe3d1;
+  border-radius: 23px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.robot {
+  flex: 0 0 66px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  position: relative;
+  background: #ffe9b5;
+  border-radius: 19px;
+}
+
+.robotCard p {
+  margin: 0;
+}
+
+.robotCard strong {
+  color: #6c451a;
+}
+
+.robotHead {
+  display: inline-grid;
+  place-items: center;
+  width: 43px;
+  height: 32px;
+  margin-top: 6px;
+  background: #fff;
+  border: 3px solid #273c61;
+  border-radius: 12px;
+  position: relative;
+}
+
+.robotHead::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  width: 6px;
+  height: 8px;
+  border-radius: 5px;
+  background: #e16938;
+}
+
+.robotHead::after {
+  content: "";
+  width: 6px;
+  height: 8px;
+  border-radius: 5px;
+  background: #2355bd;
+  box-shadow: 13px 0 #2355bd;
+  transform: translateX(-6.5px);
+}
+
+.speak {
+  margin-left: auto;
+  border: 0;
+  border-radius: 12px;
+  background: #fff2cf;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  min-height: 350px;
+  padding: 100px 23px 60px;
+  background: linear-gradient(#a9dfff 0 71%, #94d89b 71%);
+  border-radius: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(130px, 0.55fr);
+  align-items: end;
+  gap: 18px;
+  isolation: isolate;
+  border: 3px solid #fff;
+  box-shadow: 0 5px #e5d7c1;
+}
+
+.scene::before {
+  content: "";
+  position: absolute;
+  width: 108px;
+  height: 25px;
+  border-radius: 45px;
+  background: white;
+  top: 55px;
+  right: 62%;
+  box-shadow: 28px -10px white, 46px 0 white, 440px 3px white, 454px -10px white, 474px 3px white;
+  opacity: 0.8;
+  z-index: -1;
+}
+
+.landscape {
+  position: absolute;
+  inset: auto 0 27px;
+  height: 125px;
+  background:
+    radial-gradient(ellipse at 16% 100%, #75c992 0 31%, transparent 32%),
+    radial-gradient(ellipse at 72% 100%, #8bd6a4 0 32%, transparent 33%);
+  z-index: -1;
+}
+
+.sceneStatus {
+  position: absolute;
+  left: 16px;
+  top: 13px;
+  padding: 7px 13px;
+  border-radius: 99px;
+  background: #fff;
+  color: #244879;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.road {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 55px;
+  background: #505f79;
+  border-top: 5px solid #d2dbc5;
+  width: 100%;
+  z-index: -1;
+}
+
+.road::after {
+  content: "";
+  position: absolute;
+  top: 28px;
+  width: 100%;
+  border-top: 3px dashed #fff1ba;
+}
+
+.warehouse {
+  background: #fff2dc;
+  border: 4px solid #9a583e;
+  border-top: 22px solid #d1724e;
+  border-radius: 16px;
+  padding: 10px;
+  position: relative;
+  box-shadow: 0 6px #553b32;
+}
+
+.warehouse h2,
+.truck h2 {
+  font-size: 15px;
+  margin: 0 0 8px;
+  font-weight: 900;
+}
+
+.warehouse h2 {
+  color: #683e29;
+}
+
+.items,
+.slots {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  min-height: 158px;
+  align-content: center;
+}
+
+.items {
+  background: #f0dabc;
+  border-radius: 9px;
+  padding: 5px;
+}
+
+.items > div {
+  border-bottom: 2px dashed #b99973;
+}
+
+.crate,
+.slot {
+  width: 100%;
+  min-height: 66px;
+  border-radius: 10px;
+  padding: 3px;
+  line-height: 1.1;
+  font-size: 13px;
+  font-weight: 900;
+  user-select: none;
+  cursor: pointer;
+}
+
+.crate,
+.slotFull {
+  position: relative;
+  background: linear-gradient(135deg, #ffe3a2, #efad5a);
+  border: 2px solid #9a6034;
+  box-shadow: inset 0 -4px #c8894a;
+  color: #563019;
+  touch-action: none;
+}
+
+.crate::before,
+.slotFull::before {
+  content: "";
+  position: absolute;
+  width: 23%;
+  height: 9px;
+  background: #fcf1c9;
+  top: 0;
+  left: 38%;
+  border-radius: 0 0 3px 3px;
+}
+
+.crate span,
+.slotFull span {
+  display: block;
+  font-size: 23px;
+  margin-top: 6px;
+}
+
+.crateSelected {
+  outline: 3px solid #1b7357;
+  outline-offset: 1px;
+  transform: translateY(-2px);
+}
+
+.crate:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.slot {
+  border: 2px dashed #759acf;
+  background: #d5e6fc;
+  color: #355e98;
+}
+
+.slotTarget {
+  outline: 3px solid #1b7357;
+  outline-offset: -3px;
+  background: #c8f8da;
+}
+
+.slotFull {
+  cursor: default;
+  animation: pop 0.2s ease both;
+}
+
+.truck {
+  position: relative;
+  margin-right: 48px;
+  z-index: 1;
+  transform-origin: center bottom;
+}
+
+.cargo {
+  position: relative;
+  background: #edf4ff;
+  color: #1d467f;
+  border: 4px solid #284c89;
+  box-shadow: 0 4px #243d65;
+  border-radius: 15px 15px 4px 4px;
+  padding: 8px;
+  overflow: hidden;
+}
+
+.truck h2 {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.cab {
+  position: absolute;
+  right: -48px;
+  bottom: 0;
+  width: 48px;
+  height: 104px;
+  border-radius: 10px 25px 8px 0;
+  background: #3390ef;
+  border: 3px solid #244d89;
+  border-bottom: 8px solid #244d89;
+}
+
+.cab::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  right: 8px;
+  width: 31px;
+  height: 30px;
+  background: #d2f8ff;
+  border: 3px solid #634dba;
+  border-radius: 5px 15px 5px 5px;
+}
+
+.wheel {
+  position: absolute;
+  bottom: -24px;
+  width: 36px;
+  height: 36px;
+  background: #454161;
+  border: 8px solid #26243d;
+  border-radius: 50%;
+  left: 12%;
+}
+
+.wheelFront {
+  left: auto;
+  right: -34px;
+}
+
+.light {
+  position: absolute;
+  right: 0;
+  bottom: 14px;
+  width: 9px;
+  height: 13px;
+  border-radius: 5px;
+  background: #f5d38b;
+}
+
+.lit .light {
+  background: #fff5a1;
+  box-shadow: 0 0 16px 7px #fff8ab;
+}
+
+.door {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: repeating-linear-gradient(#6e9dd5 0 12px, #446da3 12px 15px);
+  font-size: 37px;
+  transform: translateY(-102%);
+  transition: transform 0.42s;
+}
+
+.depart .door,
+.arrived .door {
+  transform: none;
+}
+
+.depart {
+  animation: driveToMarket 1.4s 0.42s both;
+}
+
+.depart .wheel {
+  animation: roll 0.45s linear infinite;
+  background: conic-gradient(#4d6582 25%, #afb7c6 0 50%, #4d6582 0 75%, #afb7c6 0);
+}
+
+.arrived {
+  visibility: hidden;
+}
+
+@keyframes driveToMarket {
+  0% {
+    transform: none;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drive-x, 100px), var(--drive-y, 0px)) scale(0.42);
+    opacity: 0;
+  }
+}
+
+@keyframes pop {
+  from {
+    scale: 0.8;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+@keyframes roll {
+  to {
+    rotate: 360deg;
+  }
+}
+
+.market {
+  position: relative;
+  text-align: center;
+  align-self: end;
+  white-space: nowrap;
+  font-weight: 900;
+  font-size: 13px;
+  background: #fff7e8;
+  border: 3px solid #995b56;
+  border-radius: 12px 12px 6px 6px;
+  padding: 18px 4px 8px;
+  box-shadow: 0 5px #966952;
+  color: #673938;
+}
+
+.market::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 0;
+  height: 21px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(90deg, #eb785b 0 15px, #ffe5b6 15px 29px);
+  box-shadow: 0 4px rgba(153, 91, 86, 0.33);
+}
+
+.market span {
+  display: block;
+  margin: 11px auto 3px;
+  width: 56%;
+  height: 51px;
+  border: 3px solid #986f63;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(120deg, #c1ebf8 0 40%, #eaffff 41% 54%, #a7ddef 55%);
+}
+
+.marketSuccess {
+  outline: 4px solid #229567;
+  outline-offset: 3px;
+}
+
+.marketSuccess::after {
+  content: "✓";
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: -43px;
+  left: calc(50% - 16px);
+  background: #178258;
+  color: white;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  animation: pop 0.3s both;
+}
+
+.hint {
+  text-align: center;
+  margin: 12px 0;
+  color: #4e617c;
+  min-height: 1.4em;
+}
+
+.panel {
+  margin: 14px 0;
+  background: white;
+  padding: 18px;
+  border-radius: 22px;
+  border: 1px solid #e6d7bc;
+  box-shadow: 0 4px #efe3d1;
+}
+
+.panel h2 {
+  font-size: 22px;
+  margin: 0 0 10px;
+  font-weight: 900;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+}
+
+.label {
+  display: grid;
+  gap: 4px;
+  font-weight: 700;
+}
+
+.input,
+.select {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 2px solid #cbd9ef;
+  background: #f6faff;
+  color: #25264b;
+  padding: 8px 10px;
+  font: inherit;
+}
+
+.primary {
+  border: 0;
+  border-radius: 14px;
+  padding: 11px 18px;
+  background: var(--blue);
+  color: white;
+  box-shadow: 0 4px #163480;
+  font-weight: 800;
+  min-height: 44px;
+  justify-self: start;
+  cursor: pointer;
+}
+
+.primary:hover {
+  background: #2b63d7;
+}
+
+.feedback {
+  margin: 7px 0;
+  min-height: 1em;
+  color: #923523;
+  font-weight: 800;
+}
+
+.receipt {
+  background: #f1fdf5;
+  border: 2px dashed #79b79b;
+  border-radius: 15px;
+  padding: 13px;
+  margin-bottom: 12px;
+}
+
+.receipt h3 {
+  color: #176345;
+  margin: 0 0 6px;
+  font-weight: 900;
+}
+
+.ghost {
+  position: fixed;
+  z-index: 99;
+  width: 65px;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  opacity: 0.9;
+}
+
+@media (max-width: 700px) {
+  .header,
+  .main {
+    padding: 12px;
+  }
+  .scene {
+    min-height: 290px;
+    padding: 43px 8px 48px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 10px;
+  }
+  .sceneStatus {
+    font-size: 11px;
+    top: 8px;
+    left: 8px;
+  }
+  .market {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    justify-self: end;
+    padding: 9px 8px 3px;
+    font-size: 11px;
+  }
+  .market span {
+    height: 17px;
+    margin: 1px auto;
+    min-width: 18px;
+  }
+  .market::before {
+    height: 8px;
+  }
+  .road {
+    height: 42px;
+  }
+  .road::after {
+    top: 22px;
+  }
+  .truck {
+    margin-right: 26px;
+  }
+  .cab {
+    width: 26px;
+    right: -26px;
+    height: 76px;
+  }
+  .cab::after {
+    width: 17px;
+    right: 3px;
+  }
+  .wheelFront {
+    right: -20px;
+  }
+  .wheel {
+    width: 27px;
+    height: 27px;
+    bottom: -18px;
+    border-width: 6px;
+  }
+  .cargo,
+  .warehouse {
+    padding: 4px;
+    border-width: 3px;
+  }
+  .warehouse {
+    border-top-width: 14px;
+  }
+  .items,
+  .slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    min-height: 155px;
+    gap: 3px;
+  }
+  .crate,
+  .slot {
+    font-size: 11px;
+    min-height: 48px;
+    padding: 1px;
+  }
+  .crate span,
+  .slotFull span {
+    font-size: 18px;
+  }
+  .truck h2,
+  .warehouse h2 {
+    font-size: 11px;
+  }
+  .robot {
+    flex-basis: 49px;
+  }
+  .robotHead {
+    width: 35px;
+  }
+  .robotCard {
+    gap: 9px;
+    padding: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .depart {
+    animation-duration: 0.01s;
+    animation-delay: 0s;
+  }
+  .door {
+    transition: none;
+  }
+  .depart .wheel,
+  .slotFull,
+  .marketSuccess::after {
+    animation: none;
+  }
+}

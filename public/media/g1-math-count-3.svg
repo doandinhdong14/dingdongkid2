@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 180">
+  <rect width="420" height="180" rx="24" fill="#FEF9C3"/>
+  <!-- 3 Cute Stars/Flowers to count -->
+  <g transform="translate(95,90)">
+    <circle cx="0" cy="0" r="34" fill="#F97316"/>
+    <circle cx="-10" cy="-6" r="4" fill="#1F2937"/><circle cx="10" cy="-6" r="4" fill="#1F2937"/>
+    <path d="M-8 8 Q0 16 8 8" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(210,90)">
+    <circle cx="0" cy="0" r="34" fill="#F97316"/>
+    <circle cx="-10" cy="-6" r="4" fill="#1F2937"/><circle cx="10" cy="-6" r="4" fill="#1F2937"/>
+    <path d="M-8 8 Q0 16 8 8" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(325,90)">
+    <circle cx="0" cy="0" r="34" fill="#F97316"/>
+    <circle cx="-10" cy="-6" r="4" fill="#1F2937"/><circle cx="10" cy="-6" r="4" fill="#1F2937"/>
+    <path d="M-8 8 Q0 16 8 8" fill="none" stroke="#FFF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

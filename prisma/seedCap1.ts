@@ -22,6 +22,11 @@ interface Cap1LessonSample {
   summary: string;
   gameTemplate: GameTemplate;
   gameTitle: string;
+  customTheoryBlocks?: {
+    blockType: "objective" | "concept" | "rule_callout" | "worked_example" | "summary";
+    title: string;
+    content: Record<string, unknown>;
+  }[];
   theory: {
     objectives: string[];
     conceptTitle: string;
@@ -48,6 +53,7 @@ interface Cap1LessonSample {
       | "ordering";
     difficulty: "easy" | "medium" | "hard";
     promptText: string;
+    imageUrl?: string;
     payload: Record<string, unknown>;
     hint: string;
     explanation: string;
@@ -82,49 +88,150 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
 
   const samples: Cap1LessonSample[] = [
     // =========================================================================
-    // LỚP 1 — TOÁN, TIẾNG VIỆT, TIẾNG ANH
+    // LỚP 1 — TOÁN, TIẾNG VIỆT, TIẾNG ANH (SIÊU ÍT CHỮ, NHIỀU HÌNH TRỰC QUAN)
     // =========================================================================
     {
       subjectId: pMathId,
       grade: 1,
       bookCode: "kntt",
-      chapterTitle: "Chủ đề 2: Phép cộng, phép trừ trong phạm vi 10",
-      chapterDesc: "Làm quen với phép cộng, tách gộp số trong phạm vi 10.",
+      chapterTitle: "Các số 1 – 5",
+      chapterDesc: "",
       orderIndex: 1,
-      title: "Bài 1: Phép cộng trong phạm vi 10",
-      slug: "lop-1-toan-phep-cong-pham-vi-10",
-      summary: "Biết ý nghĩa gộp lại của phép cộng và tính nhẩm nhanh các phép cộng có kết quả đến 10.",
-      gameTemplate: "obstacle_run",
-      gameTitle: "Chú ếch nhảy qua suối — Cộng trong phạm vi 10",
+      title: "Đếm số 1 – 5",
+      slug: "lop-1-toan-dem-so-1-5",
+      summary: "",
+      gameTemplate: "train_sort",
+      gameTitle: "Xếp số 1 – 5",
+      customTheoryBlocks: [
+        {
+          blockType: "concept",
+          title: "1 · 2 · 3 · 4 · 5",
+          content: {
+            image_url: "/media/g1-math-count-1-5.svg",
+            audio_url: "/uploads/sample-chime.wav",
+            html: "<p style='text-align:center;font-size:1.35rem;'><strong>1 → 2 → 3 → 4 → 5</strong></p>",
+          },
+        },
+        {
+          blockType: "concept",
+          title: "Đếm: 3",
+          content: {
+            image_url: "/media/g1-math-count-3.svg",
+            html: "<p style='text-align:center;font-size:1.4rem;'><strong>1, 2, 3 ➔ 3 bạn tròn!</strong></p>",
+          },
+        },
+      ],
       theory: {
-        objectives: [
-          "Nhận biết được ý nghĩa của phép cộng là gộp hai nhóm đồ vật lại.",
-          "Tính đúng các phép cộng trong phạm vi 10.",
-        ],
-        conceptTitle: "Gộp lại bằng bao nhiêu?",
-        conceptHtml:
-          "<p>Bên trái có <strong>3 quả táo đỏ</strong>, bên phải có <strong>2 quả táo xanh</strong>. Gộp tất cả lại ta có <strong>5 quả táo</strong>.</p><p>Ta viết phép tính cộng: <strong>$3 + 2 = 5$</strong> (đọc là: Ba cộng hai bằng năm).</p>",
-        conceptAudio: "/uploads/sample-chime.wav",
-        ruleTitle: "Ghi nhớ dấu cộng (+)",
-        ruleLabel: "Quy tắc tách - gộp",
-        ruleFormula: "a + b = b + a",
-        ruleHtml:
-          "<p>Khi đổi chỗ hai số trong phép cộng thì kết quả <strong>không thay đổi</strong>: ví dụ $3 + 4 = 4 + 3 = 7$.</p>",
-        exampleTitle: "Ví dụ mẫu: Đếm số bạn nhỏ",
-        exampleProblem: "Trên sân có 4 bạn đang chơi nhảy dây, thêm 3 bạn nữa chạy tới. Hỏi có tất cả mấy bạn?",
-        exampleSteps:
-          "Bước 1: Ban đầu có 4 bạn.\nBước 2: Thêm 3 bạn nữa, ta làm phép cộng: 4 + 3 = 7.",
-        exampleResult: "Đáp số: 7 bạn.",
-        summaryItems: [
-          "Phép cộng dùng để tìm tổng số khi gộp hay thêm vào.",
-          "Nhớ các cặp số cộng lại bằng 10: 1+9, 2+8, 3+7, 4+6, 5+5.",
-        ],
+        objectives: [],
+        conceptTitle: "",
+        conceptHtml: "",
+        ruleTitle: "",
+        ruleLabel: "",
+        ruleHtml: "",
+        exampleTitle: "",
+        exampleProblem: "",
+        exampleSteps: "",
+        exampleResult: "",
+        summaryItems: [],
       },
       exercises: [
         {
           questionType: "single_choice",
           difficulty: "easy",
-          promptText: "Kết quả của phép tính $4 + 3$ là bao nhiêu?",
+          promptText: "Có mấy hình tròn?",
+          imageUrl: "/media/g1-math-count-3.svg",
+          payload: {
+            options: [
+              { id: "a", text: "2" },
+              { id: "b", text: "3" },
+              { id: "c", text: "4" },
+              { id: "d", text: "5" },
+            ],
+            correct_option_id: "b",
+          },
+          hint: "Đếm: 1, 2, 3",
+          explanation: "3",
+          gameCompatible: true,
+        },
+        {
+          questionType: "ordering",
+          difficulty: "easy",
+          promptText: "Xếp từ bé đến lớn",
+          payload: {
+            items: [
+              { id: "n1", text: "1" },
+              { id: "n2", text: "3" },
+              { id: "n3", text: "5" },
+            ],
+          },
+          hint: "1 → 3 → 5",
+          explanation: "1 < 3 < 5",
+          gameCompatible: true,
+        },
+        {
+          questionType: "fill_in_blank",
+          difficulty: "easy",
+          promptText: "Điền số thiếu",
+          payload: {
+            template_text: "1, 2, {{blank_1}}, 4, 5",
+            answers: [{ blank_id: "blank_1", accepted_values: ["3"] }],
+          },
+          hint: "Sau số 2 là số mấy?",
+          explanation: "3",
+          gameCompatible: true,
+        },
+      ],
+    },
+    {
+      subjectId: pMathId,
+      grade: 1,
+      bookCode: "kntt",
+      chapterTitle: "Phép cộng trong phạm vi 10",
+      chapterDesc: "",
+      orderIndex: 2,
+      title: "Phép cộng: 3 + 2 = 5",
+      slug: "lop-1-toan-phep-cong-pham-vi-10",
+      summary: "",
+      gameTemplate: "obstacle_run",
+      gameTitle: "Cộng nhanh đến 10",
+      customTheoryBlocks: [
+        {
+          blockType: "concept",
+          title: "Gộp lại: +",
+          content: {
+            image_url: "/media/g1-math-add-apples.svg",
+            audio_url: "/uploads/sample-chime.wav",
+            html: "<p style='text-align:center;font-size:1.5rem;'><strong>3 + 2 = 5</strong></p>",
+          },
+        },
+        {
+          blockType: "concept",
+          title: "Gộp thành 10",
+          content: {
+            image_url: "/media/g1-math-make-10.svg",
+            html: "<p style='text-align:center;font-size:1.4rem;'><strong>6 + 4 = 10</strong></p>",
+          },
+        },
+      ],
+      theory: {
+        objectives: [],
+        conceptTitle: "",
+        conceptHtml: "",
+        ruleTitle: "",
+        ruleLabel: "",
+        ruleHtml: "",
+        exampleTitle: "",
+        exampleProblem: "",
+        exampleSteps: "",
+        exampleResult: "",
+        summaryItems: [],
+      },
+      exercises: [
+        {
+          questionType: "single_choice",
+          difficulty: "easy",
+          promptText: "$4 + 3 = ?$",
+          imageUrl: "/media/g1-math-4-plus-3.svg",
           payload: {
             options: [
               { id: "a", text: "6" },
@@ -134,26 +241,27 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
             ],
             correct_option_id: "b",
           },
-          hint: "Đếm tiếp từ 4 thêm 3 đơn vị: 5, 6, 7.",
-          explanation: "Ta có $4 + 3 = 7$.",
+          hint: "Đếm tất cả ngôi sao!",
+          explanation: "$4 + 3 = 7$",
           gameCompatible: true,
         },
         {
           questionType: "fill_in_blank",
           difficulty: "easy",
-          promptText: "Điền số thích hợp để được tổng bằng 10:",
+          promptText: "Đếm chấm cam",
+          imageUrl: "/media/g1-math-make-10.svg",
           payload: {
             template_text: "6 + {{blank_1}} = 10",
             answers: [{ blank_id: "blank_1", accepted_values: ["4"] }],
           },
-          hint: "6 cộng mấy thì được 10?",
-          explanation: "Vì $6 + 4 = 10$ nên số cần điền là 4.",
+          hint: "Có 4 ô tròn màu cam",
+          explanation: "$6 + 4 = 10$",
           gameCompatible: true,
         },
         {
           questionType: "matching",
           difficulty: "medium",
-          promptText: "Ghép phép tính với kết quả đúng:",
+          promptText: "Nối đúng",
           payload: {
             pairs: [
               { id: "p1", left_item: "2 + 3", right_item: "5" },
@@ -161,14 +269,14 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
               { id: "p3", left_item: "1 + 7", right_item: "8" },
             ],
           },
-          hint: "Tính nhẩm từng phép tính rồi nối với số tương ứng.",
-          explanation: "2+3=5; 5+4=9; 1+7=8.",
+          hint: "Đếm thêm nhé!",
+          explanation: "2+3=5; 5+4=9; 1+7=8",
           gameCompatible: true,
         },
         {
           questionType: "ordering",
           difficulty: "medium",
-          promptText: "Sắp xếp các kết quả từ BÉ đến LỚN:",
+          promptText: "Từ bé đến lớn",
           payload: {
             items: [
               { id: "o1", text: "1 + 2" },
@@ -176,8 +284,8 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
               { id: "o3", text: "4 + 5" },
             ],
           },
-          hint: "1+2=3, 3+3=6, 4+5=9.",
-          explanation: "Thứ tự đúng: 1 + 2 (3) < 3 + 3 (6) < 4 + 5 (9).",
+          hint: "3 < 6 < 9",
+          explanation: "1+2 < 3+3 < 4+5",
           gameCompatible: true,
         },
       ],
@@ -186,81 +294,89 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
       subjectId: pVietId,
       grade: 1,
       bookCode: "ctst",
-      chapterTitle: "Chủ đề 5: Ở nhà",
-      chapterDesc: "Làm quen các vần kết thúc bằng âm n và luyện đọc từ ứng dụng.",
+      chapterTitle: "Vần an · ăn · ân",
+      chapterDesc: "",
       orderIndex: 1,
-      title: "Bài 1: Làm quen vần an – ăn – ân",
+      title: "an – ăn – ân",
       slug: "lop-1-tieng-viet-van-an-an-an",
-      summary: "Nhận biết cấu tạo vần an, ăn, ân và ghép tiếng, tìm từ chứa vần đúng.",
+      summary: "",
       gameTemplate: "flip_match",
-      gameTitle: "Lật thẻ Ghép vần an · ăn · ân",
+      gameTitle: "Ghép vần an · ăn · ân",
+      customTheoryBlocks: [
+        {
+          blockType: "concept",
+          title: "an · ăn · ân",
+          content: {
+            image_url: "/media/g1-viet-an-an-an.svg",
+            audio_url: "/uploads/sample-chime.wav",
+            html: "<p style='text-align:center;font-size:1.35rem;'><strong>bàn · khăn · sân</strong></p>",
+          },
+        },
+        {
+          blockType: "concept",
+          title: "a · ă · â",
+          content: {
+            image_url: "/media/g1-viet-hat-marks.svg",
+            html: "",
+          },
+        },
+      ],
       theory: {
-        objectives: [
-          "Đọc trơn được các vần an, ăn, ân và tiếng có chứa vần mới.",
-          "Phân biệt đúng chữ cái đầu vần: a, ă, â.",
-        ],
-        conceptTitle: "Cấu tạo 3 vần: an, ăn, ân",
-        conceptHtml:
-          "<ul><li><strong>Vần an:</strong> âm <em>a</em> đứng trước, âm <em>n</em> đứng sau (VD: <em>bàn, bạn, lan</em>).</li><li><strong>Vần ăn:</strong> âm <em>ă</em> đứng trước, âm <em>n</em> đứng sau (VD: <em>khăn, măng, trăng</em>).</li><li><strong>Vần ân:</strong> âm <em>â</em> đứng trước, âm <em>n</em> đứng sau (VD: <em>sân, cân, bàn chân</em>).</li></ul>",
-        conceptAudio: "/uploads/sample-chime.wav",
-        ruleTitle: "Mẹo phân biệt nhanh",
-        ruleLabel: "Nhìn dấu mũ & trăng khuyết",
-        ruleHtml:
-          "<p>Chữ <strong>a</strong> không có mũ; chữ <strong>ă</strong> có dấu trăng khuyết ngửa lên; chữ <strong>â</strong> có chiếc mũ nhọn đội trên đầu!</p>",
-        exampleTitle: "Ví dụ đánh vần",
-        exampleProblem: "Đánh vần tiếng \"khăn\" và tiếng \"sân\".",
-        exampleSteps:
-          "- kh + ăn → khờ - ăn - khăn (thanh ngang)\n- s + ân → sờ - ân - sân (thanh ngang)",
-        exampleResult: "Từ gợi ý: khăn rằn, sân trường.",
-        summaryItems: [
-          "an: cái bàn, hoa lan.",
-          "ăn: chiếc khăn, vầng trăng.",
-          "ân: cái cân, sân nhà.",
-        ],
+        objectives: [],
+        conceptTitle: "",
+        conceptHtml: "",
+        ruleTitle: "",
+        ruleLabel: "",
+        ruleHtml: "",
+        exampleTitle: "",
+        exampleProblem: "",
+        exampleSteps: "",
+        exampleResult: "",
+        summaryItems: [],
       },
       exercises: [
         {
           questionType: "single_choice",
           difficulty: "easy",
-          promptText: "Tiếng nào dưới đây chứa vần \"ân\"?",
+          promptText: "Chọn từ có vần \"ân\"",
           payload: {
             options: [
-              { id: "a", text: "Cái bàn" },
-              { id: "b", text: "Sân chơi" },
-              { id: "c", text: "Khăn mặt" },
-              { id: "d", text: "Hoa lan" },
+              { id: "a", text: "bàn" },
+              { id: "b", text: "sân" },
+              { id: "c", text: "khăn" },
+              { id: "d", text: "lan" },
             ],
             correct_option_id: "b",
           },
-          hint: "Tìm chữ có âm â đứng trước n.",
-          explanation: "Tiếng 'sân' trong 'Sân chơi' gồm âm đầu s và vần ân.",
+          hint: "Tìm chữ â đội mũ!",
+          explanation: "s + ân = sân",
           gameCompatible: true,
         },
         {
           questionType: "matching",
           difficulty: "easy",
-          promptText: "Ghép vần ở cột trái với từ chứa vần đó ở cột phải:",
+          promptText: "Nối vần đúng",
           payload: {
             pairs: [
-              { id: "p1", left_item: "Vần an", right_item: "Cái bàn" },
-              { id: "p2", left_item: "Vần ăn", right_item: "Cái khăn" },
-              { id: "p3", left_item: "Vần ân", right_item: "Bàn chân" },
+              { id: "p1", left_item: "an", right_item: "bàn" },
+              { id: "p2", left_item: "ăn", right_item: "khăn" },
+              { id: "p3", left_item: "ân", right_item: "sân" },
             ],
           },
-          hint: "Nhìn kĩ chữ a, ă, â trong mỗi từ.",
-          explanation: "bàn (an), khăn (ăn), chân (ân).",
+          hint: "Nhìn a, ă, â",
+          explanation: "bàn (an), khăn (ăn), sân (ân)",
           gameCompatible: true,
         },
         {
           questionType: "fill_in_blank",
           difficulty: "medium",
-          promptText: "Điền vần thích hợp (an, ăn hoặc ân) vào chỗ trống:",
+          promptText: "Điền an, ăn hay ân?",
           payload: {
-            template_text: "Bé quàng chiếc kh{{blank_1}} ấm.",
+            template_text: "kh{{blank_1}}",
             answers: [{ blank_id: "blank_1", accepted_values: ["ăn"] }],
           },
-          hint: "Từ 'chiếc khăn' viết với vần nào?",
-          explanation: "Tiếng 'khăn' ghép từ kh + ăn.",
+          hint: "Cái khăn!",
+          explanation: "kh + ăn = khăn",
           gameCompatible: true,
         },
       ],
@@ -269,59 +385,52 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
       subjectId: pEngId,
       grade: 1,
       bookCode: "kntt",
-      chapterTitle: "Unit 3: At the Street Market — Colors",
-      chapterDesc: "Làm quen tên các màu sắc cơ bản trong Tiếng Anh.",
+      chapterTitle: "Colors",
+      chapterDesc: "",
       orderIndex: 1,
-      title: "Lesson 1: Colors (Màu sắc quanh em)",
+      title: "Colors",
       slug: "lop-1-tieng-anh-colors",
-      summary: "Học 4 từ chỉ màu sắc: Red, Blue, Yellow, Green và mẫu câu It's red.",
+      summary: "",
       gameTemplate: "flip_match",
-      gameTitle: "Lật thẻ Màu sắc Tiếng Anh",
+      gameTitle: "Colors",
+      customTheoryBlocks: [
+        {
+          blockType: "concept",
+          title: "Colors",
+          content: {
+            image_url: "/media/g1-eng-colors-visual.svg",
+            audio_url: "/uploads/sample-chime.wav",
+            html: "",
+          },
+        },
+        {
+          blockType: "concept",
+          title: "It's red!",
+          content: {
+            image_url: "/media/g1-eng-it-is-red.svg",
+            html: "",
+          },
+        },
+      ],
       theory: {
-        objectives: [
-          "Nhận biết và đọc đúng 4 màu: Red, Blue, Yellow, Green.",
-          "Nói được câu đơn giản: It is + màu sắc.",
-        ],
-        conceptTitle: "Từ vựng Màu sắc (Colors)",
-        conceptHtml:
-          "<ul><li><strong>Red</strong>: Màu đỏ</li><li><strong>Blue</strong>: Màu xanh dương</li><li><strong>Yellow</strong>: Màu vàng</li><li><strong>Green</strong>: Màu xanh lá cây</li></ul>",
-        conceptImage: "/media/english-colors.svg",
-        conceptAudio: "/uploads/sample-chime.wav",
-        conceptCaption: "4 màu sắc quen thuộc: Red, Blue, Yellow, Green",
-        ruleTitle: "Mẫu câu giới thiệu màu",
-        ruleLabel: "Sentence Pattern",
-        ruleHtml:
-          "<p><strong>Hỏi:</strong> What color is it? <em>(Đây là màu gì?)</em><br/><strong>Trả lời:</strong> It's <strong>yellow</strong>. <em>(Nó màu vàng.)</em></p>",
-        exampleTitle: "Ví dụ giao tiếp",
-        exampleProblem: "Bạn nhỏ cầm quả bóng màu đỏ và nói bằng Tiếng Anh.",
-        exampleSteps: "Màu đỏ là 'Red'. Dùng mẫu câu 'It's ...'",
-        exampleResult: "It's red!",
-        summaryItems: [
-          "Red = Đỏ, Blue = Xanh dương.",
-          "Yellow = Vàng, Green = Xanh lá.",
-        ],
+        objectives: [],
+        conceptTitle: "",
+        conceptHtml: "",
+        ruleTitle: "",
+        ruleLabel: "",
+        ruleHtml: "",
+        exampleTitle: "",
+        exampleProblem: "",
+        exampleSteps: "",
+        exampleResult: "",
+        summaryItems: [],
       },
       exercises: [
         {
-          questionType: "matching",
-          difficulty: "easy",
-          promptText: "Nối từ Tiếng Anh với màu Tiếng Việt đúng:",
-          payload: {
-            pairs: [
-              { id: "c1", left_item: "Red", right_item: "Màu đỏ" },
-              { id: "c2", left_item: "Blue", right_item: "Màu xanh dương" },
-              { id: "c3", left_item: "Yellow", right_item: "Màu vàng" },
-              { id: "c4", left_item: "Green", right_item: "Màu xanh lá" },
-            ],
-          },
-          hint: "Xem lại hình 4 chấm tròn màu ở phần Lý thuyết.",
-          explanation: "Red (đỏ), Blue (xanh dương), Yellow (vàng), Green (xanh lá).",
-          gameCompatible: true,
-        },
-        {
           questionType: "single_choice",
           difficulty: "easy",
-          promptText: "Quả chuối chín có màu gì trong Tiếng Anh?",
+          promptText: "Màu gì?",
+          imageUrl: "/media/g1-eng-banana-yellow.svg",
           payload: {
             options: [
               { id: "a", text: "Blue" },
@@ -331,23 +440,39 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
             ],
             correct_option_id: "b",
           },
-          hint: "Quả chuối chín màu vàng!",
-          explanation: "Màu vàng trong Tiếng Anh là Yellow.",
+          hint: "Màu vàng!",
+          explanation: "Yellow",
+          gameCompatible: true,
+        },
+        {
+          questionType: "matching",
+          difficulty: "easy",
+          promptText: "Nối màu",
+          payload: {
+            pairs: [
+              { id: "c1", left_item: "Red", right_item: "🔴 Đỏ" },
+              { id: "c2", left_item: "Blue", right_item: "🔵 Xanh dương" },
+              { id: "c3", left_item: "Yellow", right_item: "🟡 Vàng" },
+              { id: "c4", left_item: "Green", right_item: "🟢 Xanh lá" },
+            ],
+          },
+          hint: "Xem 4 hình tròn màu!",
+          explanation: "Red, Blue, Yellow, Green",
           gameCompatible: true,
         },
         {
           questionType: "ordering",
           difficulty: "medium",
-          promptText: "Sắp xếp các từ thành câu đúng:",
+          promptText: "Xếp câu",
           payload: {
             items: [
               { id: "w1", text: "It" },
               { id: "w2", text: "is" },
-              { id: "w3", text: "green." },
+              { id: "w3", text: "red." },
             ],
           },
-          hint: "Bắt đầu bằng từ 'It'.",
-          explanation: "Câu hoàn chỉnh: It is green.",
+          hint: "It is ...",
+          explanation: "It is red.",
           gameCompatible: true,
         },
       ],
@@ -587,92 +712,8 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
     },
 
     // =========================================================================
-    // LỚP 3 — BỔ SUNG THÊM BÀI MẪU (CTST / CD)
+    // LỚP 3 — TOÁN được quản lý tập trung tại seedMath3.ts
     // =========================================================================
-    {
-      subjectId: pMathId,
-      grade: 3,
-      bookCode: "ctst",
-      chapterTitle: "Chương 3: Hình học trực quan",
-      chapterDesc: "Nhận dạng và tính chu vi hình chữ nhật, hình vuông.",
-      orderIndex: 1,
-      title: "Bài 1: Chu vi hình chữ nhật và hình vuông",
-      slug: "lop-3-toan-chu-vi-hcn-hv",
-      summary: "Nắm chắc công thức tính chu vi hình chữ nhật, hình vuông và vận dụng thực tế.",
-      gameTemplate: "obstacle_run",
-      gameTitle: "Chú ếch vượt suối — Chu vi Lớp 3",
-      theory: {
-        objectives: [
-          "Nhớ quy tắc tính chu vi hình chữ nhật khi biết chiều dài và chiều rộng.",
-          "Nhớ quy tắc tính chu vi hình vuông khi biết độ dài một cạnh.",
-        ],
-        conceptTitle: "Chu vi của một hình là gì?",
-        conceptHtml:
-          "<p>Chu vi của một hình tứ giác là <strong>tổng độ dài của 4 cạnh</strong> hình đó. Với hình chữ nhật và hình vuông, các cạnh có tính chất đặc biệt giúp ta tính nhanh hơn!</p>",
-        ruleTitle: "Hai công thức cần thuộc",
-        ruleLabel: "Công thức Chu vi",
-        ruleFormula: "P_{\\text{HCN}} = (a + b) \\times 2 \\quad|\\quad P_{\\text{HV}} = a \\times 4",
-        ruleHtml:
-          "<ul><li><strong>Chu vi hình chữ nhật</strong> = (Chiều dài + Chiều rộng) × 2 (cùng đơn vị đo).</li><li><strong>Chu vi hình vuông</strong> = Độ dài 1 cạnh × 4.</li></ul>",
-        exampleTitle: "Ví dụ mẫu",
-        exampleProblem: "Tính chu vi một sân bóng hình chữ nhật có chiều dài 12 m và chiều rộng 8 m.",
-        exampleSteps:
-          "Áp dụng công thức: Chu vi = (12 + 8) × 2 = 20 × 2 = 40 (m).",
-        exampleResult: "Đáp số: 40 m.",
-        summaryItems: [
-          "Kiểm tra hai cạnh đã cùng đơn vị đo chưa trước khi tính!",
-          "Hình chữ nhật: (dài + rộng) × 2. Hình vuông: cạnh × 4.",
-        ],
-      },
-      exercises: [
-        {
-          questionType: "single_choice",
-          difficulty: "easy",
-          promptText: "Chu vi hình vuông có cạnh $7\\text{ cm}$ là bao nhiêu?",
-          payload: {
-            options: [
-              { id: "a", text: "14 cm" },
-              { id: "b", text: "28 cm" },
-              { id: "c", text: "49 cm" },
-              { id: "d", text: "21 cm" },
-            ],
-            correct_option_id: "b",
-          },
-          hint: "Lấy độ dài 1 cạnh nhân 4.",
-          explanation: "Chu vi hình vuông là $7 \\times 4 = 28\\text{ cm}$.",
-          gameCompatible: true,
-        },
-        {
-          questionType: "fill_in_blank",
-          difficulty: "medium",
-          promptText: "Tính chu vi hình chữ nhật có chiều dài $10\\text{ cm}$, chiều rộng $5\\text{ cm}$:",
-          payload: {
-            template_text: "Chu vi hình chữ nhật là {{blank_1}} cm.",
-            answers: [{ blank_id: "blank_1", accepted_values: ["30"] }],
-          },
-          hint: "Lấy (10 + 5) rồi nhân với 2.",
-          explanation: "$(10 + 5) \\times 2 = 15 \\times 2 = 30\\text{ cm}$.",
-          gameCompatible: true,
-        },
-        {
-          questionType: "multiple_choice",
-          difficulty: "hard",
-          promptText: "Chọn TẤT CẢ các hình có chu vi bằng $24\\text{ cm}$:",
-          payload: {
-            options: [
-              { id: "a", text: "Hình vuông cạnh $6\\text{ cm}$" },
-              { id: "b", text: "Hình chữ nhật dài $8\\text{ cm}$, rộng $4\\text{ cm}$" },
-              { id: "c", text: "Hình vuông cạnh $8\\text{ cm}$" },
-              { id: "d", text: "Hình chữ nhật dài $7\\text{ cm}$, rộng $5\\text{ cm}$" },
-            ],
-            correct_option_ids: ["a", "b", "d"],
-          },
-          hint: "Tính chu vi từng hình rồi so sánh với 24 cm.",
-          explanation: "A: 6×4=24; B: (8+4)×2=24; D: (7+5)×2=24. Còn C: 8×4=32.",
-          gameCompatible: false,
-        },
-      ],
-    },
 
     // =========================================================================
     // LỚP 4 — TOÁN, TIẾNG VIỆT, TIẾNG ANH
@@ -1151,51 +1192,58 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
           title: sample.gameTitle,
         }),
         theoryBlocks: {
-          create: [
-            {
-              blockType: "objective",
-              title: "Mục tiêu bài học",
-              orderIndex: 1,
-              content: JSON.stringify({ items: sample.theory.objectives }),
-            },
-            {
-              blockType: "concept",
-              title: sample.theory.conceptTitle,
-              orderIndex: 2,
-              content: JSON.stringify({
-                html: sample.theory.conceptHtml,
-                image_url: sample.theory.conceptImage || "",
-                audio_url: sample.theory.conceptAudio || "",
-                caption: sample.theory.conceptCaption || "",
-              }),
-            },
-            {
-              blockType: "rule_callout",
-              title: sample.theory.ruleTitle,
-              orderIndex: 3,
-              content: JSON.stringify({
-                label: sample.theory.ruleLabel,
-                formula: sample.theory.ruleFormula || "",
-                html: sample.theory.ruleHtml,
-              }),
-            },
-            {
-              blockType: "worked_example",
-              title: sample.theory.exampleTitle,
-              orderIndex: 4,
-              content: JSON.stringify({
-                problem: sample.theory.exampleProblem,
-                steps: sample.theory.exampleSteps,
-                result: sample.theory.exampleResult,
-              }),
-            },
-            {
-              blockType: "summary",
-              title: "Tóm tắt nhanh",
-              orderIndex: 5,
-              content: JSON.stringify({ items: sample.theory.summaryItems }),
-            },
-          ],
+          create: sample.customTheoryBlocks
+            ? sample.customTheoryBlocks.map((tb, idx) => ({
+                blockType: tb.blockType,
+                title: tb.title,
+                orderIndex: idx + 1,
+                content: JSON.stringify(tb.content),
+              }))
+            : [
+                {
+                  blockType: "objective",
+                  title: "Mục tiêu bài học",
+                  orderIndex: 1,
+                  content: JSON.stringify({ items: sample.theory.objectives }),
+                },
+                {
+                  blockType: "concept",
+                  title: sample.theory.conceptTitle,
+                  orderIndex: 2,
+                  content: JSON.stringify({
+                    html: sample.theory.conceptHtml,
+                    image_url: sample.theory.conceptImage || "",
+                    audio_url: sample.theory.conceptAudio || "",
+                    caption: sample.theory.conceptCaption || "",
+                  }),
+                },
+                {
+                  blockType: "rule_callout",
+                  title: sample.theory.ruleTitle,
+                  orderIndex: 3,
+                  content: JSON.stringify({
+                    label: sample.theory.ruleLabel,
+                    formula: sample.theory.ruleFormula || "",
+                    html: sample.theory.ruleHtml,
+                  }),
+                },
+                {
+                  blockType: "worked_example",
+                  title: sample.theory.exampleTitle,
+                  orderIndex: 4,
+                  content: JSON.stringify({
+                    problem: sample.theory.exampleProblem,
+                    steps: sample.theory.exampleSteps,
+                    result: sample.theory.exampleResult,
+                  }),
+                },
+                {
+                  blockType: "summary",
+                  title: "Tóm tắt nhanh",
+                  orderIndex: 5,
+                  content: JSON.stringify({ items: sample.theory.summaryItems }),
+                },
+              ],
         },
         exercises: {
           create: sample.exercises.map((ex, idx) => ({
@@ -1203,6 +1251,7 @@ export async function seedCap1ExtraData(ctx: SeedCap1Context) {
             difficulty: ex.difficulty,
             orderIndex: idx + 1,
             prompt: JSON.stringify({ text: ex.promptText }),
+            imageUrl: ex.imageUrl || null,
             payload: JSON.stringify(ex.payload),
             hint: ex.hint,
             explanation: ex.explanation,

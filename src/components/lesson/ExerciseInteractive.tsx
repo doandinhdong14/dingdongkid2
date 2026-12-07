@@ -100,40 +100,46 @@ export function ExerciseInteractive({
                 : "rounded-md bg-slate-900 text-[#D4F638]"
             }`}
           >
-            Câu {index + 1}
+            {isPrimary ? `${index + 1}` : `Câu ${index + 1}`}
           </span>
-          <span
-            className={`px-2.5 py-0.5 text-xs font-semibold ${
-              isPrimary ? "rounded-full" : "rounded"
-            } bg-slate-100 text-slate-700`}
-          >
-            {EXERCISE_TYPE_LABELS[exercise.questionType]}
-          </span>
-          <span
-            className={`px-2.5 py-0.5 text-xs font-semibold ${
-              isPrimary ? "rounded-full" : "rounded"
-            } ${difficultyBadge}`}
-          >
-            {DIFFICULTY_LABELS[exercise.difficulty]}
-          </span>
+          {!isPrimary && (
+            <>
+              <span className="px-2.5 py-0.5 text-xs font-semibold rounded bg-slate-100 text-slate-700">
+                {EXERCISE_TYPE_LABELS[exercise.questionType]}
+              </span>
+              <span
+                className={`px-2.5 py-0.5 text-xs font-semibold rounded ${difficultyBadge}`}
+              >
+                {DIFFICULTY_LABELS[exercise.difficulty]}
+              </span>
+            </>
+          )}
         </div>
 
         {exercise.hint && (
           <button
             type="button"
             onClick={() => setShowHint((v) => !v)}
+            aria-label="Gợi ý"
             className={`inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold border transition ${
               isPrimary ? "rounded-full" : "rounded-md"
             } bg-amber-50 border-amber-300 text-amber-800 hover:bg-amber-100`}
           >
-            <HelpCircle className="w-3.5 h-3.5" />
-            {showHint ? "Ẩn gợi ý" : "Xem gợi ý"}
+            <HelpCircle className="w-4 h-4" />
+            {!isPrimary && (showHint ? "Ẩn gợi ý" : "Xem gợi ý")}
           </button>
         )}
       </div>
 
       {/* Prompt */}
       <div className="mb-4">
+        {exercise.imageUrl && isPrimary && (
+          <img
+            src={exercise.imageUrl}
+            alt="Minh họa câu hỏi"
+            className="mb-3 mx-auto max-h-56 object-contain border-2 bg-white p-2 rounded-2xl border-amber-200"
+          />
+        )}
         {exercise.prompt.passage && (
           <div
             className={`mb-3 p-4 border bg-slate-50 text-slate-700 ${radiusClass} border-slate-200`}
@@ -144,9 +150,9 @@ export function ExerciseInteractive({
         <MathRichText
           content={exercise.prompt.html || exercise.prompt.text}
           isHtml={Boolean(exercise.prompt.html)}
-          className={`font-bold ${isPrimary ? "text-xl" : "text-base md:text-lg"}`}
+          className={`font-bold ${isPrimary ? "text-2xl text-slate-900" : "text-base md:text-lg"}`}
         />
-        {exercise.imageUrl && (
+        {exercise.imageUrl && !isPrimary && (
           <img
             src={exercise.imageUrl}
             alt="Minh họa câu hỏi"

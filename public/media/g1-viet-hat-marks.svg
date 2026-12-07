@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 190">
+  <rect width="540" height="190" rx="24" fill="#F0FDF4"/>
+  <!-- a -->
+  <rect x="20" y="20" width="150" height="150" rx="22" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+  <text x="95" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="68" font-weight="900" fill="#D97706">a</text>
+  <text x="95" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#64748B">không mũ</text>
+
+  <!-- ă -->
+  <rect x="195" y="20" width="150" height="150" rx="22" fill="#FFFFFF" stroke="#0EA5E9" stroke-width="3"/>
+  <text x="270" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="68" font-weight="900" fill="#0284C7">ă</text>
+  <text x="270" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#0284C7">🌙 trăng</text>
+
+  <!-- â -->
+  <rect x="370" y="20" width="150" height="150" rx="22" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <text x="445" y="102" text-anchor="middle" font-family="system-ui, sans-serif" font-size="68" font-weight="900" fill="#059669">â</text>
+  <text x="445" y="148" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#059669">🎩 đội mũ</text>
+</svg>

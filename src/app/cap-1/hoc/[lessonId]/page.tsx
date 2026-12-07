@@ -14,6 +14,7 @@ function Cap1LessonContent({ lessonId }: { lessonId: string }) {
   const searchParams = useSearchParams();
   const { setGrade } = useCap1();
   const stepParam = searchParams.get("step");
+  const topicParam = searchParams.get("topic");
   const initialStep =
     stepParam === "theory" || stepParam === "exercises" || stepParam === "game"
       ? stepParam
@@ -70,18 +71,18 @@ function Cap1LessonContent({ lessonId }: { lessonId: string }) {
   }, [lessonId, setGrade]);
 
   const backHref = lesson
-    ? `/cap-1/lop/${lesson.grade}/${subjectCode}`
+    ? `/cap-1/lop/${lesson.grade}/${subjectCode}${topicParam ? `?topic=${topicParam}` : ""}`
     : "/cap-1";
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-4">
+    <div className="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-4">
       <div className="flex items-center justify-between gap-3">
         <Link
           href={backHref}
-          className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-extrabold text-amber-700 hover:text-amber-900 transition"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-amber-200 hover:border-amber-400 text-sm font-extrabold text-slate-700 shadow-xs transition"
         >
-          <ArrowLeft className="w-4 h-4" />
-          Quay lại {lesson ? `${lesson.subjectName} Lớp ${lesson.grade}` : "Cấp 1"}
+          <ArrowLeft className="w-4 h-4 text-amber-600" />
+          Quay lại
         </Link>
       </div>
 

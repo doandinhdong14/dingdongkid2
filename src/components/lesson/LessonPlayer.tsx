@@ -18,6 +18,11 @@ import {
 import { TheoryBlockView } from "./TheoryBlockView";
 import { ExerciseInteractive } from "./ExerciseInteractive";
 import { LessonGameArena } from "./LessonGameArena";
+import { Cap1AppliedGamesArena } from "@/components/cap1/Cap1AppliedGamesArena";
+import {
+  LuxuryGamepadIcon,
+  LuxuryLightbulbIcon,
+} from "@/components/cap1/Cap1Illustrations";
 import { playChime } from "@/lib/sound";
 import type {
   DifficultyLevel,
@@ -216,123 +221,152 @@ export function LessonPlayer({
   return (
     <div data-theme={activeLevel} className="ddk-theme-root rounded-2xl p-3 md:p-6">
       {/* Lesson Top Banner */}
-      <div className="ddk-card p-5 md:p-6 mb-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-            <span
-              className={`px-3 py-1 ${
-                isPrimary
-                  ? "rounded-full bg-amber-100 text-amber-800"
-                  : "rounded bg-slate-100 text-slate-800"
-              }`}
-            >
-              Lớp {lesson.grade} · {lesson.subjectName}
-            </span>
-            <span
-              className={`px-3 py-1 ${
-                isPrimary
-                  ? "rounded-full bg-sky-100 text-sky-800"
-                  : "rounded bg-lime-100 text-slate-900"
-              }`}
-            >
-              {lesson.textbookName}
-            </span>
-          </div>
+      {isPrimary ? (
+        <div className="ddk-card p-4 sm:p-5 mb-5 flex flex-wrap items-center justify-between gap-4">
+          <h1 className="ddk-heading font-extrabold text-xl sm:text-2xl text-amber-950">
+            {lesson.title}
+          </h1>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
-            <span>{lesson.chapterTitle}</span>
+          {/* Cấp 1: ONLY 2 Modes — Khám phá (Lightbulb) & Vận dụng (Game Console) */}
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                playChime("success");
+                setStep("theory");
+              }}
+              title="Khám phá"
+              aria-label="Khám phá"
+              className={`h-14 px-4 rounded-2xl border-2 flex items-center gap-2 transition cursor-pointer ${
+                step === "theory"
+                  ? "bg-amber-100 border-amber-400 shadow-[0_4px_0_#f59e0b] scale-105 text-amber-950"
+                  : "bg-white border-amber-200 hover:border-amber-400 opacity-85 hover:opacity-100 text-slate-700"
+              }`}
+            >
+              <LuxuryLightbulbIcon
+                className="w-9 h-9"
+                active={step === "theory"}
+              />
+              <span className="ddk-heading text-sm sm:text-base font-extrabold">
+                Khám phá
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                playChime("success");
+                setStep("exercises");
+              }}
+              title="Vận dụng"
+              aria-label="Vận dụng"
+              className={`h-14 px-4 rounded-2xl border-2 flex items-center gap-2 transition cursor-pointer ${
+                step === "exercises" || step === "game"
+                  ? "bg-emerald-100 border-emerald-400 shadow-[0_4px_0_#10b981] scale-105 text-emerald-950"
+                  : "bg-white border-emerald-200 hover:border-emerald-400 opacity-85 hover:opacity-100 text-slate-700"
+              }`}
+            >
+              <LuxuryGamepadIcon
+                className="w-10 h-10"
+                active={step === "exercises" || step === "game"}
+              />
+              <span className="ddk-heading text-sm sm:text-base font-extrabold">
+                Vận dụng
+              </span>
+            </button>
           </div>
         </div>
+      ) : (
+        <div className="ddk-card p-5 md:p-6 mb-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span className="px-3 py-1 rounded bg-slate-100 text-slate-800">
+                Lớp {lesson.grade} · {lesson.subjectName}
+              </span>
+              <span className="px-3 py-1 rounded bg-lime-100 text-slate-900">
+                {lesson.textbookName}
+              </span>
+            </div>
 
-        <h1
-          className={`ddk-heading font-extrabold ${
-            isPrimary ? "text-2xl md:text-3xl text-amber-950" : "text-2xl text-slate-900"
-          }`}
-        >
-          {lesson.title}
-        </h1>
-        {lesson.summary && (
-          <p className="mt-1.5 text-sm text-slate-600">{lesson.summary}</p>
-        )}
+            <div className="flex items-center gap-2 text-xs font-semibold text-slate-500">
+              <span>{lesson.chapterTitle}</span>
+            </div>
+          </div>
 
-        {/* 3-Step Navigation Bar (Lý thuyết -> Bài tập -> Trò chơi) */}
-        <div className="mt-5 flex flex-wrap items-center gap-2.5">
-          <button
-            type="button"
-            onClick={() => setStep("theory")}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition ${
-              isPrimary ? "rounded-full" : "rounded-lg"
-            } ${
-              step === "theory"
-                ? isPrimary
-                  ? "bg-amber-400 text-white border-amber-500 shadow-sm"
-                  : "bg-slate-900 text-[#D4F638] border-slate-900"
-                : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
-            }`}
-          >
-            <BookOpen className="w-4 h-4" />
-            1. Lý thuyết ({lesson.theoryBlocks.length})
-          </button>
+          <h1 className="ddk-heading font-extrabold text-2xl text-slate-900">
+            {lesson.title}
+          </h1>
+          {lesson.summary && (
+            <p className="mt-1.5 text-sm text-slate-600">{lesson.summary}</p>
+          )}
 
-          <button
-            type="button"
-            disabled={!theoryCompleted && !previewMode}
-            onClick={() => setStep("exercises")}
-            className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition ${
-              isPrimary ? "rounded-full" : "rounded-lg"
-            } ${
-              step === "exercises"
-                ? isPrimary
-                  ? "bg-sky-500 text-white border-sky-600 shadow-sm"
-                  : "bg-slate-900 text-[#D4F638] border-slate-900"
-                : !theoryCompleted && !previewMode
-                  ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+          {/* 3-Step Navigation Bar for Cấp 2 */}
+          <div className="mt-5 flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setStep("theory")}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition rounded-lg ${
+                step === "theory"
+                  ? "bg-slate-900 text-[#D4F638] border-slate-900"
                   : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
-            }`}
-          >
-            {!theoryCompleted && !previewMode ? (
-              <Lock className="w-4 h-4" />
-            ) : (
-              <ListChecks className="w-4 h-4" />
-            )}
-            2. Bài tập ({lesson.exercises.length})
-          </button>
+              }`}
+            >
+              <BookOpen className="w-4 h-4" />
+              1. Lý thuyết ({lesson.theoryBlocks.length})
+            </button>
 
-          {(() => {
-            const gameUnlocked = Boolean(
-              finalReport ||
-                initialLessonCompleted ||
-                initialStep === "game" ||
-                previewMode
-            );
-            return (
-              <button
-                type="button"
-                disabled={!gameUnlocked}
-                onClick={() => setStep("game")}
-                className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition ${
-                  isPrimary ? "rounded-full" : "rounded-lg"
-                } ${
-                  step === "game"
-                    ? isPrimary
-                      ? "bg-emerald-500 text-white border-emerald-600 shadow-sm"
-                      : "bg-slate-900 text-[#D4F638] border-slate-900"
-                    : !gameUnlocked
-                      ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
-                      : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
-                }`}
-              >
-                {!gameUnlocked ? (
-                  <Lock className="w-4 h-4" />
-                ) : (
-                  <Gamepad2 className="w-4 h-4" />
-                )}
-                3. Trò chơi tương tác
-              </button>
-            );
-          })()}
+            <button
+              type="button"
+              disabled={!theoryCompleted && !previewMode}
+              onClick={() => setStep("exercises")}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition rounded-lg ${
+                step === "exercises"
+                  ? "bg-slate-900 text-[#D4F638] border-slate-900"
+                  : !theoryCompleted && !previewMode
+                    ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                    : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+              }`}
+            >
+              {!theoryCompleted && !previewMode ? (
+                <Lock className="w-4 h-4" />
+              ) : (
+                <ListChecks className="w-4 h-4" />
+              )}
+              2. Bài tập ({lesson.exercises.length})
+            </button>
+
+            {(() => {
+              const gameUnlocked = Boolean(
+                finalReport ||
+                  initialLessonCompleted ||
+                  initialStep === "game" ||
+                  previewMode
+              );
+              return (
+                <button
+                  type="button"
+                  disabled={!gameUnlocked}
+                  onClick={() => setStep("game")}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-bold border transition rounded-lg ${
+                    step === "game"
+                      ? "bg-slate-900 text-[#D4F638] border-slate-900"
+                      : !gameUnlocked
+                        ? "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+                        : "bg-white text-slate-700 border-slate-200 hover:bg-slate-50"
+                  }`}
+                >
+                  {!gameUnlocked ? (
+                    <Lock className="w-4 h-4" />
+                  ) : (
+                    <Gamepad2 className="w-4 h-4" />
+                  )}
+                  3. Trò chơi tương tác
+                </button>
+              );
+            })()}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* =========================================================
           STEP 1: THEORY
@@ -353,38 +387,24 @@ export function LessonPlayer({
               </button>
             </div>
           ) : isPrimary ? (
-            /* CẤP 1: Single Card Flow + Mascot */
+            /* CẤP 1: Visual Single Card Flow (Minimal Text) */
             <div className="space-y-5">
-              <div className="flex items-center justify-between gap-3 bg-amber-50 border-2 border-amber-200 rounded-2xl p-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-amber-400 text-white flex items-center justify-center text-2xl shadow-sm">
-                    🐥
-                  </div>
-                  <div>
-                    <div className="font-extrabold text-amber-900 text-sm">
-                      DingDong Mascot đồng hành
-                    </div>
-                    <div className="text-xs text-amber-800">
-                      Thẻ {currentTheoryIdx + 1} / {lesson.theoryBlocks.length} — Đọc kỹ từng thẻ để mở khóa Bài tập nhé!
-                    </div>
-                  </div>
-                </div>
-                <div className="flex items-center gap-1">
-                  {lesson.theoryBlocks.map((b, idx) => (
-                    <button
-                      key={b.id}
-                      type="button"
-                      onClick={() => setCurrentTheoryIdx(idx)}
-                      className={`h-3 rounded-full transition-all ${
-                        idx === currentTheoryIdx
-                          ? "w-8 bg-amber-500"
-                          : idx < currentTheoryIdx
-                            ? "w-3 bg-emerald-400"
-                            : "w-3 bg-amber-200"
-                      }`}
-                    />
-                  ))}
-                </div>
+              <div className="flex items-center justify-center gap-2">
+                {lesson.theoryBlocks.map((b, idx) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    aria-label={`Thẻ ${idx + 1}`}
+                    onClick={() => setCurrentTheoryIdx(idx)}
+                    className={`h-3.5 rounded-full transition-all cursor-pointer ${
+                      idx === currentTheoryIdx
+                        ? "w-10 bg-amber-500"
+                        : idx < currentTheoryIdx
+                          ? "w-3.5 bg-emerald-400"
+                          : "w-3.5 bg-amber-200"
+                    }`}
+                  />
+                ))}
               </div>
 
               <TheoryBlockView
@@ -398,29 +418,37 @@ export function LessonPlayer({
                   type="button"
                   disabled={currentTheoryIdx === 0}
                   onClick={() => setCurrentTheoryIdx((i) => Math.max(0, i - 1))}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-amber-300 bg-white font-bold text-slate-700 disabled:opacity-40"
+                  aria-label="Trước"
+                  className="w-14 h-12 rounded-full border-2 border-amber-300 bg-white flex items-center justify-center text-slate-700 disabled:opacity-35 shadow-xs transition cursor-pointer"
                 >
-                  <ArrowLeft className="w-4 h-4" />
-                  Thẻ trước
+                  <ArrowLeft className="w-5 h-5" />
                 </button>
 
                 {currentTheoryIdx < lesson.theoryBlocks.length - 1 ? (
                   <button
                     type="button"
-                    onClick={() => setCurrentTheoryIdx((i) => i + 1)}
-                    className="ddk-btn-primary inline-flex items-center gap-2 px-7 py-3 text-base"
+                    onClick={() => {
+                      playChime("success");
+                      setCurrentTheoryIdx((i) => i + 1);
+                    }}
+                    aria-label="Tiếp theo"
+                    className="h-12 px-8 rounded-full bg-amber-400 hover:bg-amber-500 text-white shadow-[0_4px_0_#b45309] active:translate-y-0.5 flex items-center justify-center transition cursor-pointer"
                   >
-                    Tiếp theo
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-6 h-6" />
                   </button>
                 ) : (
                   <button
                     type="button"
-                    onClick={handleCompleteTheory}
-                    className="ddk-btn-primary inline-flex items-center gap-2 px-7 py-3 text-base bg-emerald-500 hover:bg-emerald-600"
+                    onClick={() => {
+                      playChime("success");
+                      handleCompleteTheory();
+                    }}
+                    title="Vận dụng"
+                    aria-label="Vận dụng"
+                    className="h-14 px-7 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 border-2 border-emerald-600 shadow-[0_4px_0_#047857] active:translate-y-0.5 inline-flex items-center gap-2 transition cursor-pointer"
                   >
-                    <Sparkles className="w-5 h-5" />
-                    Bắt đầu làm bài tập!
+                    <LuxuryGamepadIcon className="w-10 h-10" />
+                    <ArrowRight className="w-5 h-5 text-white" />
                   </button>
                 )}
               </div>
@@ -493,112 +521,20 @@ export function LessonPlayer({
       )}
 
       {/* =========================================================
-          STEP 2: EXERCISES
+          STEP 2 & 3: VẬN DỤNG (Cấp 1 = ONLY 3 integrated games)
           ========================================================= */}
-      {step === "exercises" && (
+      {(step === "exercises" || step === "game") && isPrimary && (
+        <Cap1AppliedGamesArena lessonId={lesson.id} previewMode={previewMode} />
+      )}
+
+      {/* =========================================================
+          STEP 2: EXERCISES (Cấp 2)
+          ========================================================= */}
+      {step === "exercises" && !isPrimary && (
         <div className="space-y-6">
           {lesson.exercises.length === 0 ? (
             <div className="ddk-card p-8 text-center text-slate-600">
               Bài học này chưa có câu hỏi bài tập.
-            </div>
-          ) : isPrimary ? (
-            /* CẤP 1: 1 question per screen + Instant Feedback */
-            <div className="space-y-5">
-              <div className="flex items-center justify-between gap-4 bg-sky-50 border-2 border-sky-200 rounded-2xl p-4">
-                <div className="font-bold text-sky-900 text-sm">
-                  Câu hỏi {currentExerciseIdx + 1} / {lesson.exercises.length}
-                </div>
-                <div className="flex items-center gap-1.5">
-                  {lesson.exercises.map((ex, i) => {
-                    const checked = checkedMap[ex.id];
-                    return (
-                      <button
-                        key={ex.id}
-                        type="button"
-                        onClick={() => setCurrentExerciseIdx(i)}
-                        className={`w-8 h-8 rounded-full text-xs font-extrabold border-2 transition ${
-                          i === currentExerciseIdx
-                            ? "bg-sky-500 text-white border-sky-600 scale-110"
-                            : checked?.isCorrect
-                              ? "bg-emerald-500 text-white border-emerald-600"
-                              : checked && !checked.isCorrect
-                                ? "bg-rose-400 text-white border-rose-500"
-                                : "bg-white text-slate-600 border-sky-200"
-                        }`}
-                      >
-                        {i + 1}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {(() => {
-                const ex = lesson.exercises[currentExerciseIdx];
-                const graded = checkedMap[ex.id];
-                return (
-                  <>
-                    <ExerciseInteractive
-                      exercise={ex}
-                      index={currentExerciseIdx}
-                      level="primary"
-                      value={answers[ex.id]}
-                      onChange={(val) =>
-                        setAnswers((prev) => ({ ...prev, [ex.id]: val }))
-                      }
-                      gradedResult={graded}
-                      disabled={Boolean(finalReport)}
-                    />
-
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <button
-                        type="button"
-                        disabled={currentExerciseIdx === 0}
-                        onClick={() =>
-                          setCurrentExerciseIdx((i) => Math.max(0, i - 1))
-                        }
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-amber-300 bg-white font-bold text-slate-700 disabled:opacity-40"
-                      >
-                        <ArrowLeft className="w-4 h-4" />
-                        Câu trước
-                      </button>
-
-                      <div className="flex items-center gap-3">
-                        {!graded && (
-                          <button
-                            type="button"
-                            onClick={() => handleCheckSingle(ex.id)}
-                            className="px-6 py-3 rounded-full bg-sky-500 hover:bg-sky-600 text-white font-bold shadow-[0_4px_0_#0369a1]"
-                          >
-                            Kiểm tra đáp án
-                          </button>
-                        )}
-
-                        {currentExerciseIdx < lesson.exercises.length - 1 ? (
-                          <button
-                            type="button"
-                            onClick={() => setCurrentExerciseIdx((i) => i + 1)}
-                            className="ddk-btn-primary inline-flex items-center gap-2 px-6 py-3"
-                          >
-                            Câu tiếp theo
-                            <ArrowRight className="w-4 h-4" />
-                          </button>
-                        ) : (
-                          <button
-                            type="button"
-                            disabled={submitting}
-                            onClick={handleSubmitAll}
-                            className="ddk-btn-primary inline-flex items-center gap-2 px-7 py-3 bg-emerald-500"
-                          >
-                            <Trophy className="w-5 h-5" />
-                            {submitting ? "Đang chấm..." : "Nộp bài & Nhận sao!"}
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  </>
-                );
-              })()}
             </div>
           ) : (
             /* CẤP 2: Exam Mode / Practice Mode + Timer + Full Submit */
@@ -762,10 +698,21 @@ export function LessonPlayer({
                     setStep("game");
                     window.scrollTo({ top: 0, behavior: "smooth" });
                   }}
-                  className="ddk-btn-primary px-6 py-3 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600"
+                  aria-label="Chơi game"
+                  className={
+                    isPrimary
+                      ? "h-14 px-8 rounded-2xl bg-gradient-to-b from-emerald-400 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 border-2 border-emerald-600 shadow-[0_4px_0_#047857] inline-flex items-center justify-center cursor-pointer"
+                      : "ddk-btn-primary px-6 py-3 inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600"
+                  }
                 >
-                  <Gamepad2 className="w-5 h-5" />
-                  Chơi Trò chơi tương tác ngay!
+                  {isPrimary ? (
+                    <LuxuryGamepadIcon className="w-10 h-10" />
+                  ) : (
+                    <>
+                      <Gamepad2 className="w-5 h-5" />
+                      Chơi Trò chơi tương tác ngay!
+                    </>
+                  )}
                 </button>
                 <button
                   type="button"
@@ -776,9 +723,11 @@ export function LessonPlayer({
                     setCurrentExerciseIdx(0);
                     setElapsedSeconds(0);
                   }}
-                  className="px-5 py-3 rounded-lg border border-slate-300 bg-white font-semibold text-sm hover:bg-slate-50"
+                  className={`px-5 py-3 border border-slate-300 bg-white font-semibold text-sm hover:bg-slate-50 ${
+                    isPrimary ? "rounded-2xl" : "rounded-lg"
+                  }`}
                 >
-                  Làm lại bài tập
+                  {isPrimary ? "Làm lại" : "Làm lại bài tập"}
                 </button>
               </div>
             </div>
@@ -787,9 +736,9 @@ export function LessonPlayer({
       )}
 
       {/* =========================================================
-          STEP 3: INTERACTIVE MINI-GAME ARENA
+          STEP 3: INTERACTIVE MINI-GAME ARENA (Cấp 2)
           ========================================================= */}
-      {step === "game" && (
+      {step === "game" && !isPrimary && (
         <LessonGameArena
           lessonId={lesson.id}
           level={activeLevel}

@@ -181,3 +181,38 @@
   border: 1px solid #e5e7eb;
   border-radius: 5px;
 }
+
+/* Cấp 1 Interactive Animations */
+@keyframes ddk-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes ddk-wiggle {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  75% {
+    transform: rotate(4deg);
+  }
+}
+
+.ddk-float {
+  animation: ddk-float 3.2s ease-in-out infinite;
+}
+
+.group:hover .ddk-hover-wiggle {
+  animation: ddk-wiggle 0.55s ease-in-out infinite;
+}
+
+.group:hover .ddk-hover-pop {
+  transform: scale(1.08) translateY(-3px);
+}
+

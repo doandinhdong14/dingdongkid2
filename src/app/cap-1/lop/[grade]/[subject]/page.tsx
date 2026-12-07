@@ -1,20 +1,17 @@
 "use client";
 
-import React, { use, useEffect, useState } from "react";
+import React, { Suspense, use, useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpen,
-  CheckCircle2,
-  Gamepad2,
-  Layers,
-  Trophy,
-} from "lucide-react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { ArrowLeft, ChevronRight, Star } from "lucide-react";
 import { useCap1 } from "@/components/cap1/Cap1Context";
-import { SubjectSubNavCap1 } from "@/components/cap1/SubjectSubNavCap1";
-import { StatusDocIcon } from "@/components/cap2/StatusDocIcon";
+import {
+  GradeIllustration,
+  LessonIllustration,
+  SubjectIllustration,
+  TopicIllustration,
+} from "@/components/cap1/Cap1Illustrations";
+import { playChime } from "@/lib/sound";
 import type { GameConfig } from "@/types/curriculum";
 
 interface SubjectChapterItem {
@@ -36,19 +33,42 @@ interface SubjectChapterItem {
   }[];
 }
 
-const SUBJECT_UPPER_MAP: Record<string, string> = {
-  math: "MÔN TOÁN",
-  vietnamese: "MÔN TIẾNG VIỆT",
-  english: "MÔN TIẾNG ANH",
+const SUBJECT_META: Record<
+  string,
+  { name: string; border: string; bg: string; pill: string; shadow: string }
+> = {
+  math: {
+    name: "Toán",
+    border: "border-sky-300 hover:border-sky-500",
+    bg: "from-sky-50 to-white",
+    pill: "bg-sky-500 text-white",
+    shadow: "shadow-[0_5px_0_#0284c7]",
+  },
+  vietnamese: {
+    name: "Tiếng Việt",
+    border: "border-amber-300 hover:border-amber-500",
+    bg: "from-amber-50 to-white",
+    pill: "bg-amber-500 text-white",
+    shadow: "shadow-[0_5px_0_#d97706]",
+  },
+  english: {
+    name: "Tiếng Anh",
+    border: "border-violet-300 hover:border-violet-500",
+    bg: "from-violet-50 to-white",
+    pill: "bg-violet-500 text-white",
+    shadow: "shadow-[0_5px_0_#7c3aed]",
+  },
 };
 
-export default function Cap1GradeSubjectPage({
-  params,
+function Cap1SubjectTopicsContent({
+  rawGrade,
+  rawSubject,
 }: {
-  params: Promise<{ grade: string; subject: string }>;
+  rawGrade: string;
+  rawSubject: string;
 }) {
-  const { grade: rawGrade, subject: rawSubject } = use(params);
   const router = useRouter();
+  const searchParams = useSearchParams();
   const { setGrade } = useCap1();
 
   const parsedGrade = Number(rawGrade);
@@ -57,8 +77,11 @@ export default function Cap1GradeSubjectPage({
     ? rawSubject
     : "math";
 
+  const topicFromUrl = searchParams.get("topic");
   const [chapters, setChapters] = useState<SubjectChapterItem[]>([]);
-  const [selectedChapterId, setSelectedChapterId] = useState<string>("all");
+  const [selectedTopicId, setSelectedTopicId] = useState<string | null>(
+    topicFromUrl
+  );
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -66,9 +89,12 @@ export default function Cap1GradeSubjectPage({
   }, [activeGrade, setGrade]);
 
   useEffect(() => {
+    setSelectedTopicId(topicFromUrl);
+  }, [topicFromUrl]);
+
+  useEffect(() => {
     let active = true;
     setLoading(true);
-    setSelectedChapterId("all");
     fetch(
       `/api/curriculum?level=primary&grade=${activeGrade}&subject=${activeSubject}&book=all`
     )
@@ -84,241 +110,238 @@ export default function Cap1GradeSubjectPage({
     };
   }, [activeGrade, activeSubject]);
 
-  const visibleChapters =
-    selectedChapterId === "all"
-      ? chapters
-      : chapters.filter((c) => c.id === selectedChapterId);
+  const meta = SUBJECT_META[activeSubject] || SUBJECT_META.math;
+  const activeChapter = selectedTopicId
+    ? chapters.find((c) => c.id === selectedTopicId) || null
+    : null;
 
-  const subjectLabel = SUBJECT_UPPER_MAP[activeSubject] || "MÔN TOÁN";
+  const openTopic = (chapterId: string) => {
+    playChime("success");
+    setSelectedTopicId(chapterId);
+    router.replace(`/cap-1/lop/${activeGrade}/${activeSubject}?topic=${chapterId}`, {
+      scroll: false,
+    });
+  };
+
+  const backToTopics = () => {
+    setSelectedTopicId(null);
+    router.replace(`/cap-1/lop/${activeGrade}/${activeSubject}`, {
+      scroll: false,
+    });
+  };
 
   return (
-    <div>
-      {/* Subject Sub-Nav: clicking another subject opens THAT subject's own page */}
-      <SubjectSubNavCap1
-        activeSubject={activeSubject}
-        onSelect={(code) => router.push(`/cap-1/lop/${activeGrade}/${code}`)}
-      />
+    <div className="flex-1 flex flex-col max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+      {/* Minimal Top Bar */}
+      <div className="flex items-center justify-between gap-3 mb-6">
+        {activeChapter ? (
+          <button
+            type="button"
+            onClick={backToTopics}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-amber-200 hover:border-amber-400 text-sm font-extrabold text-slate-700 shadow-xs transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-amber-600" />
+            Chủ đề khác
+          </button>
+        ) : (
+          <Link
+            href={`/cap-1/lop/${activeGrade}`}
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border-2 border-amber-200 hover:border-amber-400 text-sm font-extrabold text-slate-700 shadow-xs transition"
+          >
+            <ArrowLeft className="w-4 h-4 text-amber-600" />
+            Môn khác
+          </Link>
+        )}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="space-y-1">
-            <Link
-              href={`/cap-1/lop/${activeGrade}`}
-              className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-700 hover:text-amber-900"
-            >
-              <ArrowLeft className="w-3.5 h-3.5" />
-              Quay lại chọn môn Lớp {activeGrade}
-            </Link>
-            <h1 className="ddk-heading text-xl sm:text-2xl font-extrabold uppercase text-sky-700 tracking-wide">
-              {subjectLabel} - LỚP {activeGrade}
-            </h1>
-          </div>
-        </div>
-
-        {/* 2-Column Structure (75% Main List / 25% LỰA CHỌN Sidebar — giống Cấp 2) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          {/* Left 75% */}
-          <div className="lg:col-span-9 space-y-5">
-            {loading ? (
-              <div className="ddk-card p-10 text-center text-xs text-slate-500">
-                Đang tải danh sách bài học...
-              </div>
-            ) : visibleChapters.length === 0 ? (
-              <div className="ddk-card p-10 text-center space-y-3">
-                <Layers className="w-9 h-9 text-amber-400 mx-auto" />
-                <div className="text-sm font-extrabold text-slate-800">
-                  Chưa có bài học xuất bản cho {subjectLabel} Lớp {activeGrade}
-                </div>
-                <p className="text-xs text-slate-500">
-                  Giáo viên có thể thêm bài học mới ngay trong{" "}
-                  <Link href="/admin/lessons?new=1&level=primary" className="text-sky-600 font-bold underline">
-                    Teacher Admin CMS
-                  </Link>
-                  .
-                </p>
-              </div>
-            ) : (
-              visibleChapters.map((ch) => (
-                <div key={ch.id} className="ddk-card overflow-hidden">
-                  <div className="px-5 py-3.5 bg-amber-50/70 border-b border-amber-200 text-center">
-                    <h2 className="text-sm font-extrabold uppercase text-amber-800 tracking-wider">
-                      {ch.title}
-                    </h2>
-                  </div>
-
-                  {ch.lessons.length === 0 ? (
-                    <div className="p-6 text-center text-xs text-slate-500">
-                      Chương này chưa có bài học xuất bản.
-                    </div>
-                  ) : (
-                    <div className="divide-y divide-amber-100">
-                      {ch.lessons.map((lesson) => {
-                        const completed = lesson.progress.status === "completed";
-                        return (
-                          <div
-                            key={lesson.id}
-                            className="p-4 sm:px-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-amber-50/30 transition"
-                          >
-                            <div className="flex items-start gap-3.5 min-w-0">
-                              <StatusDocIcon completed={completed} />
-                              <div className="min-w-0">
-                                <Link
-                                  href={`/cap-1/hoc/${lesson.id}`}
-                                  className="text-sm sm:text-base font-extrabold text-slate-900 hover:text-sky-700 transition block"
-                                >
-                                  {lesson.title}
-                                </Link>
-                                {lesson.summary && (
-                                  <p className="text-xs text-slate-600 mt-0.5 line-clamp-1">
-                                    {lesson.summary}
-                                  </p>
-                                )}
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1.5 text-xs text-slate-500 font-semibold">
-                                  <span className="inline-flex items-center gap-1">
-                                    <BookOpen className="w-3.5 h-3.5 text-amber-500" />
-                                    {lesson.theoryCount} lý thuyết
-                                  </span>
-                                  <span className="text-slate-300">|</span>
-                                  <span className="inline-flex items-center gap-1">
-                                    <CheckCircle2 className="w-3.5 h-3.5 text-sky-500" />
-                                    {lesson.exerciseCount} bài tập
-                                  </span>
-                                  {lesson.gameConfig?.enabled && lesson.exerciseCount > 0 && (
-                                    <>
-                                      <span className="text-slate-300">|</span>
-                                      <span className="inline-flex items-center gap-1 text-emerald-700">
-                                        <Gamepad2 className="w-3.5 h-3.5" />
-                                        Trò chơi tương tác
-                                      </span>
-                                    </>
-                                  )}
-                                  {completed && (
-                                    <>
-                                      <span className="text-slate-300">|</span>
-                                      <span className="inline-flex items-center gap-1 font-extrabold text-emerald-600">
-                                        <Trophy className="w-3.5 h-3.5" />
-                                        {lesson.progress.bestScore}/100đ
-                                      </span>
-                                    </>
-                                  )}
-                                </div>
-                              </div>
-                            </div>
-
-                            <div className="flex flex-wrap items-center gap-2 shrink-0">
-                              <Link
-                                href={`/cap-1/hoc/${lesson.id}?step=theory`}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-extrabold transition"
-                              >
-                                Lý thuyết
-                              </Link>
-                              <Link
-                                href={`/cap-1/hoc/${lesson.id}?step=exercises`}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-800 text-xs font-extrabold transition"
-                              >
-                                Bài tập
-                              </Link>
-                              {lesson.gameConfig?.enabled && lesson.exerciseCount > 0 && (
-                                <Link
-                                  href={`/cap-1/hoc/${lesson.id}?step=game`}
-                                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-extrabold transition"
-                                >
-                                  <Gamepad2 className="w-3.5 h-3.5" />
-                                  Chơi Game
-                                </Link>
-                              )}
-                              <Link
-                                href={`/cap-1/hoc/${lesson.id}`}
-                                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-xs font-extrabold transition"
-                              >
-                                Vào học
-                                <ArrowRight className="w-3.5 h-3.5" />
-                              </Link>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  )}
-                </div>
-              ))
-            )}
-          </div>
-
-          {/* Right 25% Sidebar: LỰA CHỌN */}
-          <aside className="lg:col-span-3 space-y-4">
-            <div className="ddk-card overflow-hidden">
-              <div className="px-4 py-3.5 border-b border-amber-100 bg-amber-50/50 text-center">
-                <h2 className="text-sm font-extrabold uppercase text-slate-800 tracking-wider">
-                  LỰA CHỌN
-                </h2>
-              </div>
-
-              <div className="p-3 space-y-4">
-                <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-extrabold text-center">
-                  1 Bộ sách Bộ GD&amp;ĐT (GDPT 2018)
-                </div>
-
-                {/* Danh sách Chương */}
-                <div className="pt-2 border-t border-amber-100">
-                  <div className="text-[11px] font-extrabold uppercase text-amber-700 px-1 mb-2">
-                    Danh sách Chương
-                  </div>
-                  <div className="space-y-1">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedChapterId("all")}
-                      className={`w-full text-left px-3 py-2 rounded-xl text-xs font-bold transition ${
-                        selectedChapterId === "all"
-                          ? "bg-amber-100 text-amber-900 font-extrabold"
-                          : "hover:bg-amber-50 text-slate-700"
-                      }`}
-                    >
-                      Tất cả chương ({chapters.length})
-                    </button>
-                    {chapters.map((c) => (
-                      <button
-                        key={c.id}
-                        type="button"
-                        onClick={() => setSelectedChapterId(c.id)}
-                        className={`w-full text-left px-3 py-2 rounded-xl text-xs font-semibold transition ${
-                          selectedChapterId === c.id
-                            ? "bg-amber-100 text-amber-900 font-extrabold"
-                            : "hover:bg-amber-50 text-slate-700"
-                        }`}
-                      >
-                        {c.title}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Quick Grade Switch */}
-                <div className="pt-2 border-t border-amber-100">
-                  <div className="text-[11px] font-extrabold uppercase text-sky-700 px-1 mb-2">
-                    Đổi nhanh Lớp khác
-                  </div>
-                  <div className="grid grid-cols-5 gap-1">
-                    {[1, 2, 3, 4, 5].map((g) => (
-                      <Link
-                        key={g}
-                        href={`/cap-1/lop/${g}/${activeSubject}`}
-                        className={`py-1.5 rounded-lg text-center text-xs font-extrabold border transition ${
-                          g === activeGrade
-                            ? "bg-sky-500 text-white border-sky-600"
-                            : "bg-white text-slate-700 border-slate-200 hover:bg-sky-50"
-                        }`}
-                      >
-                        L{g}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </aside>
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border-2 border-amber-200 shadow-xs">
+          <GradeIllustration grade={activeGrade} className="w-7 h-7" />
+          <span className="ddk-heading text-sm sm:text-base font-extrabold text-slate-900">
+            Lớp {activeGrade} · {meta.name}
+          </span>
         </div>
       </div>
+
+      {/* Loading State */}
+      {loading ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 my-auto">
+          {[1, 2, 3].map((i) => (
+            <div
+              key={i}
+              className="h-52 rounded-[28px] bg-amber-50/70 border-2 border-amber-100 animate-pulse"
+            />
+          ))}
+        </div>
+      ) : chapters.length === 0 ? (
+        /* Empty State */
+        <div className="flex-1 flex flex-col items-center justify-center text-center gap-4 py-10">
+          <SubjectIllustration code={activeSubject} className="w-32 h-32" />
+          <div className="ddk-heading text-xl font-extrabold text-slate-700">
+            Chưa có chủ đề
+          </div>
+          <Link
+            href={`/cap-1/lop/${activeGrade}`}
+            className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 text-white text-sm font-extrabold shadow-[0_3px_0_#b45309]"
+          >
+            Chọn môn khác
+          </Link>
+        </div>
+      ) : !activeChapter ? (
+        /* STEP 3: ONLY TOPICS (CHỦ ĐỀ) */
+        <div className="flex-1 flex flex-col items-center justify-center">
+          <h1 className="ddk-heading text-2xl sm:text-4xl font-extrabold text-slate-900 mb-7 text-center">
+            Chọn Chủ đề
+          </h1>
+
+          <div
+            className={`grid gap-5 w-full ${
+              chapters.length === 1
+                ? "grid-cols-1 max-w-sm"
+                : chapters.length === 2
+                  ? "grid-cols-1 sm:grid-cols-2 max-w-3xl"
+                  : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+            }`}
+          >
+            {chapters.map((ch, idx) => {
+              const completedCount = ch.lessons.filter(
+                (l) => l.progress.status === "completed"
+              ).length;
+              return (
+                <button
+                  key={ch.id}
+                  type="button"
+                  onClick={() => openTopic(ch.id)}
+                  className={`group rounded-[28px] border-2 bg-gradient-to-b ${meta.bg} ${meta.border} ${meta.shadow} p-6 flex flex-col items-center text-center gap-3.5 transition-all duration-200 hover:-translate-y-1.5 active:translate-y-1 cursor-pointer`}
+                >
+                  <div className="ddk-float">
+                    <TopicIllustration
+                      subjectCode={activeSubject}
+                      title={ch.title}
+                      index={idx}
+                      className="w-24 h-24 sm:w-28 sm:h-28"
+                    />
+                  </div>
+
+                  <div className="ddk-heading text-lg sm:text-xl font-extrabold text-slate-900 leading-snug">
+                    {ch.title}
+                  </div>
+
+                  {/* Visual Lesson Stars (No text clutter) */}
+                  <div className="flex items-center justify-center gap-1.5 pt-1">
+                    {ch.lessons.length > 0 ? (
+                      ch.lessons.map((l) => {
+                        const done = l.progress.status === "completed";
+                        return (
+                          <Star
+                            key={l.id}
+                            className={`w-5 h-5 transition ${
+                              done
+                                ? "fill-amber-400 text-amber-500 scale-110"
+                                : "fill-slate-100 text-slate-300"
+                            }`}
+                          />
+                        );
+                      })
+                    ) : (
+                      <span className="text-xs font-bold text-slate-400">
+                        0 bài
+                      </span>
+                    )}
+                  </div>
+
+                  {completedCount > 0 && completedCount === ch.lessons.length && (
+                    <span className="px-3 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">
+                      ★ Xong hết!
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      ) : (
+        /* STEP 4: LESSONS INSIDE SELECTED TOPIC */
+        <div className="flex-1 flex flex-col items-center">
+          <div className="flex flex-col items-center text-center gap-2 mb-7">
+            <TopicIllustration
+              subjectCode={activeSubject}
+              title={activeChapter.title}
+              index={chapters.findIndex((c) => c.id === activeChapter.id)}
+              className="w-20 h-20"
+            />
+            <h1 className="ddk-heading text-xl sm:text-3xl font-extrabold text-slate-900">
+              {activeChapter.title}
+            </h1>
+          </div>
+
+          {activeChapter.lessons.length === 0 ? (
+            <div className="ddk-card p-8 text-center text-sm font-bold text-slate-500">
+              Chủ đề này chưa có bài học.
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 w-full max-w-4xl">
+              {activeChapter.lessons.map((lesson) => {
+                const completed = lesson.progress.status === "completed";
+                const topicParam = `topic=${activeChapter.id}`;
+
+                return (
+                  <Link
+                    key={lesson.id}
+                    href={`/cap-1/hoc/${lesson.id}?${topicParam}`}
+                    onClick={() => playChime("success")}
+                    className={`group rounded-[26px] border-2 bg-white p-5 flex items-center gap-4 transition-all hover:-translate-y-1 shadow-sm ${
+                      completed
+                        ? "border-emerald-300 bg-emerald-50/20"
+                        : "border-amber-200 hover:border-amber-400"
+                    }`}
+                  >
+                    <div className="shrink-0 ddk-hover-pop transition-transform">
+                      <LessonIllustration
+                        template={lesson.gameConfig?.template}
+                        completed={completed}
+                        className="w-16 h-16"
+                      />
+                    </div>
+
+                    <div className="flex-1 min-w-0">
+                      <div className="ddk-heading text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition leading-snug">
+                        {lesson.title}
+                      </div>
+
+                      {completed && (
+                        <div className="inline-flex items-center gap-1 mt-1 px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-extrabold">
+                          <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
+                          {lesson.progress.bestScore}đ
+                        </div>
+                      )}
+                    </div>
+
+                    <ChevronRight className="w-5 h-5 text-amber-400 group-hover:text-sky-600 group-hover:translate-x-0.5 transition shrink-0" />
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
     </div>
+  );
+}
+
+export default function Cap1GradeSubjectPage({
+  params,
+}: {
+  params: Promise<{ grade: string; subject: string }>;
+}) {
+  const { grade, subject } = use(params);
+  return (
+    <Suspense
+      fallback={
+        <div className="flex-1 flex items-center justify-center p-10 text-sm text-slate-400">
+          Đang tải...
+        </div>
+      }
+    >
+      <Cap1SubjectTopicsContent rawGrade={grade} rawSubject={subject} />
+    </Suspense>
   );
 }

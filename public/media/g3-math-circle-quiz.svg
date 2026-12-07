@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200" fill="none">
+  <rect width="360" height="200" rx="18" fill="#F0FDF4"/>
+  <rect x="14" y="14" width="332" height="172" rx="14" fill="#FFFFFF" stroke="#86EFAC" stroke-width="2"/>
+  <circle cx="180" cy="105" r="66" fill="#E0F2FE" stroke="#0284C7" stroke-width="3.5"/>
+  <!-- Diameter CD -->
+  <line x1="114" y1="105" x2="246" y2="105" stroke="#E11D48" stroke-width="3"/>
+  <!-- Radius OA, OB -->
+  <line x1="180" y1="105" x2="222" y2="54" stroke="#16A34A" stroke-width="3"/>
+  <line x1="180" y1="105" x2="140" y2="52" stroke="#F59E0B" stroke-width="3"/>
+  <circle cx="180" cy="105" r="5" fill="#0F172A"/>
+  <circle cx="114" cy="105" r="4.5" fill="#E11D48"/>
+  <circle cx="246" cy="105" r="4.5" fill="#E11D48"/>
+  <circle cx="222" cy="54" r="4.5" fill="#16A34A"/>
+  <circle cx="140" cy="52" r="4.5" fill="#F59E0B"/>
+  <text x="180" y="124" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="900" fill="#0F172A">O</text>
+  <text x="100" y="110" font-family="sans-serif" font-size="14" font-weight="900" fill="#E11D48">C</text>
+  <text x="254" y="110" font-family="sans-serif" font-size="14" font-weight="900" fill="#E11D48">D</text>
+  <text x="229" y="52" font-family="sans-serif" font-size="14" font-weight="900" fill="#16A34A">A</text>
+  <text x="128" y="50" font-family="sans-serif" font-size="14" font-weight="900" fill="#D97706">B</text>
+</svg>
